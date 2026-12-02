@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Bernoulli correction for weighted fourth powers",
+    "detail": "Theorem check · Compare the weighted full sum with the Bernoulli formula modulo p⁵. Wang and Hu (2023) give the Half formula and cite Guo's Full–Half equality.",
+    "primes": "5..509",
+    "filter": "",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 5,
+      "series": {
+        "alpha": "1/2,1/2,1/2,1/2",
+        "beta": "1,1,1",
+        "z": "1",
+        "cutoff": "1/1",
+        "weight": "1,4"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "p+7*p^4*B(p-3)/6",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true
+  },
+  "experiment": {
+    "classification": "proved",
+    "literature": "Wang & Hu (2023), Theorem 1.2 at r=1, with the Full–Half congruence stated after it. Also stated as Conjecture 5.1 in Z.-H. Sun (2022).",
+    "sources": [
+      "https://doi.org/10.1007/s13398-023-01428-4",
+      "https://arxiv.org/abs/2010.13638",
+      "https://arxiv.org/abs/2204.10132"
+    ]
+  }
+}

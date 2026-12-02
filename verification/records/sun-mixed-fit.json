@@ -1,0 +1,281 @@
+{
+  "both": {
+    "settings": {
+      "power": 2,
+      "height": 4,
+      "basis": [
+        "leg(-2,p)*E",
+        "chi*E"
+      ]
+    },
+    "training": [
+      "5",
+      "7",
+      "11",
+      "13",
+      "17",
+      "19",
+      "23",
+      "29",
+      "31",
+      "37",
+      "41",
+      "43",
+      "47",
+      "53",
+      "59",
+      "61",
+      "67",
+      "71",
+      "73",
+      "79",
+      "83",
+      "89",
+      "97",
+      "101",
+      "103",
+      "107",
+      "109",
+      "113",
+      "127",
+      "131",
+      "137",
+      "139",
+      "149",
+      "151",
+      "157",
+      "163",
+      "167",
+      "173"
+    ],
+    "holdout": [
+      "179",
+      "181",
+      "191",
+      "193",
+      "197",
+      "199",
+      "211",
+      "223",
+      "227",
+      "229",
+      "233",
+      "239",
+      "241",
+      "251",
+      "257"
+    ],
+    "noDigit": 0,
+    "unavailableCount": 0,
+    "unavailableExamples": [],
+    "trainMatches": 1,
+    "allMatches": 1,
+    "candidates": [
+      {
+        "numerators": [
+          "1",
+          "0"
+        ],
+        "denominator": "4",
+        "verified": 15
+      }
+    ],
+    "trainingOnly": [],
+    "algorithm": "Modular kernels with CRT and exact LLL",
+    "latticePrimes": 37,
+    "searchNodes": 6,
+    "complete": true
+  },
+  "split": {
+    "settings": {
+      "power": 2,
+      "height": 4,
+      "basis": [
+        "leg(-2,p)*E",
+        "chi*E"
+      ]
+    },
+    "training": [
+      "5",
+      "13",
+      "17",
+      "29",
+      "37",
+      "41",
+      "53",
+      "61",
+      "73",
+      "89",
+      "97",
+      "101",
+      "109",
+      "113",
+      "137",
+      "149",
+      "157",
+      "173"
+    ],
+    "holdout": [
+      "181",
+      "193",
+      "197",
+      "229",
+      "233",
+      "241",
+      "257"
+    ],
+    "noDigit": 0,
+    "unavailableCount": 0,
+    "unavailableExamples": [],
+    "trainMatches": 8,
+    "allMatches": 8,
+    "candidates": [
+      {
+        "numerators": [
+          "1",
+          "0"
+        ],
+        "denominator": "4",
+        "verified": 7
+      },
+      {
+        "numerators": [
+          "0",
+          "1"
+        ],
+        "denominator": "4",
+        "verified": 7
+      },
+      {
+        "numerators": [
+          "2",
+          "-1"
+        ],
+        "denominator": "4",
+        "verified": 7
+      },
+      {
+        "numerators": [
+          "-1",
+          "2"
+        ],
+        "denominator": "4",
+        "verified": 7
+      },
+      {
+        "numerators": [
+          "3",
+          "-2"
+        ],
+        "denominator": "4",
+        "verified": 7
+      },
+      {
+        "numerators": [
+          "-2",
+          "3"
+        ],
+        "denominator": "4",
+        "verified": 7
+      },
+      {
+        "numerators": [
+          "4",
+          "-3"
+        ],
+        "denominator": "4",
+        "verified": 7
+      },
+      {
+        "numerators": [
+          "-3",
+          "4"
+        ],
+        "denominator": "4",
+        "verified": 7
+      }
+    ],
+    "trainingOnly": [],
+    "algorithm": "Modular kernels with CRT and exact LLL",
+    "latticePrimes": 17,
+    "searchNodes": 30,
+    "complete": true
+  },
+  "chi-only": {
+    "settings": {
+      "power": 2,
+      "height": 4,
+      "basis": [
+        "chi*E"
+      ]
+    },
+    "training": [
+      "5",
+      "7",
+      "11",
+      "13",
+      "17",
+      "19",
+      "23",
+      "29",
+      "31",
+      "37",
+      "41",
+      "43",
+      "47",
+      "53",
+      "59",
+      "61",
+      "67",
+      "71",
+      "73",
+      "79",
+      "83",
+      "89",
+      "97",
+      "101",
+      "103",
+      "107",
+      "109",
+      "113",
+      "127",
+      "131",
+      "137",
+      "139",
+      "149",
+      "151",
+      "157",
+      "163",
+      "167",
+      "173"
+    ],
+    "holdout": [
+      "179",
+      "181",
+      "191",
+      "193",
+      "197",
+      "199",
+      "211",
+      "223",
+      "227",
+      "229",
+      "233",
+      "239",
+      "241",
+      "251",
+      "257"
+    ],
+    "noDigit": 0,
+    "unavailableCount": 0,
+    "unavailableExamples": [],
+    "trainMatches": 0,
+    "allMatches": 0,
+    "candidates": [],
+    "trainingOnly": [],
+    "algorithm": "Modular kernels with CRT and exact LLL",
+    "latticePrimes": 37,
+    "searchNodes": 3,
+    "complete": true
+  }
+}

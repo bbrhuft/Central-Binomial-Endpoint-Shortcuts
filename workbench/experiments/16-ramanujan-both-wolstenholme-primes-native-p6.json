@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Ramanujan's Half sum at both known Wolstenholme primes",
+    "detail": "Exploratory · Use the tab opened by the Workbench executable. The second cutoff m = 1,062,339 requires the native backend. Compare the sixth digit at both known Wolstenholme primes.",
+    "primes": "16843, 2124679",
+    "filter": "",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 6,
+      "series": {
+        "alpha": "1/2,1/2,1/2",
+        "beta": "1,1",
+        "z": "1/4",
+        "cutoff": "1/2",
+        "weight": "1,6"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "p*leg(-1,p)",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": false
+  },
+  "experiment": {
+    "classification": "exploratory · native backend required",
+    "literature": "Mao & Z.-W. Sun (2021), Theorem 1.1, and Booker et al. (2022), Wolstenholme prime search.",
+    "sources": [
+      "https://arxiv.org/abs/2109.09877",
+      "https://doi.org/10.1007/s11139-021-00438-3"
+    ]
+  }
+}

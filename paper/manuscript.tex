@@ -1,0 +1,2173 @@
+% Central-Binomial Endpoint Shortcuts | R4 | 2026-12-02
+% Standalone pdfLaTeX source. All benchmark tables and reference entries are embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=157mm,textheight=244mm,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,tabularx}
+
+\usepackage{placeins,needspace}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{inklink}{HTML}{205C59}
+\hypersetup{colorlinks=true,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  pdftitle={Central-Binomial Endpoint Shortcuts},
+  pdfsubject={Exact evaluation and computational experiments modulo prime powers. Revision R4, Workbench 2.4.0, 2 December 2026}}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi: \nolinkurl{#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Central-Binomial Endpoint Shortcuts}
+\fancyhead[R]{\small\thepage}
+\fancyfoot{}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\vp}{v_p}
+\newcommand{\leg}[1]{\left(\frac{#1}{p}\right)}
+\newcommand{\cb}[1]{\binom{2#1}{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\us}{\ensuremath{\mu\mathrm{s}}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{example}[proposition]{Example}
+\numberwithin{equation}{section}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Central-Binomial Endpoint Shortcuts\par}
+  \vspace{5pt}
+  {\large Exact evaluation and computational experiments modulo prime powers\par}
+  \vspace{8pt}
+  {\small Revision R4 \enspace$\vert$\enspace Workbench 2.4.0 \enspace$\vert$\enspace 2 December 2026\par}
+\end{center}
+
+\begin{abstract}
+A truncated sum modulo a prime power can retain many more digits than its
+terminal unit. We give an evaluation contract that records the inclusive
+cutoff and the precision of the sum and last term separately, and implement
+it for selected central-binomial prefixes. At these endpoints, exact
+telescoping and classical congruences give algorithms using \(O(\log p)\)
+modular arithmetic operations at fixed precision when the required
+invariants are supplied, in expectation for randomized root selection.
+For a general rational hypergeometric prefix, a polynomial-matrix product
+propagates the unit part of a term across isolated singular steps, even
+when the term temporarily vanishes at the working precision.
+For \(p\equiv1\pmod4\) we prove that the normalized lower-quarter binomial
+is congruent to \(1+\tfrac{p^2}{4}(2E_{p-3}-E_{2p-4})\pmod{p^4}\).
+This explains the nonzero fourth digits at all three Vandiver primes
+in that class below \(10^{11}\). Independent sums and matched product
+controls test the evaluators. The general block method and Harvey/NTL
+exchange the timing lead as precision varies. A Ramanujan sum has
+discrepancy valuation five at both Wolstenholme primes below \(10^{11}\).
+Workbench~2.4.0 also generates coefficients of eta products and computes
+ordinary Hecke roots. Among the 93 ordinary odd primes through 499 for
+Kilbourn's weight-four form, the truncated sum agrees modulo \(p^4\) with
+the Fourier coefficient only at \(p=3\) and with the ordinary root only
+at \(p=197\).
+
+\end{abstract}
+
+\noindent\textbf{Keywords.} Central binomial coefficients, supercongruences,
+hypergeometric sums, prime-power arithmetic, \(p\)-adic precision,
+modular forms, experimental number theory.
+
+\noindent\textbf{MSC 2020.} 11-04, 11A07, 11B65, 11F33, 33C20, 68W30.
+
+\section{Introduction}\label{sec:intro}
+
+The terminal coefficient of a truncated binomial sum can carry a large
+power of \(p\). An exact telescope can then determine a sum modulo
+\(p^8\) from just three digits of a unit. The same telescope at a
+different cutoff may leave a long factorial product. An experimental
+result therefore needs to specify the weight, the inclusive cutoff,
+the prime class and the precision of each output. Otherwise even the
+first digit beyond a known theorem can be ambiguous.
+
+This paper makes three contributions. First, it gives a common
+sum-and-last-term contract for selected endpoint identities and accounts
+for each gain in precision. The identities use the congruences of
+Wolstenholme, Morley, Chowla--Dwork--Evans, Cosgrave--Dilcher, Yeung
+and Z.-W.~Sun \citep{Wolstenholme1862,Morley1895,ChowlaDworkEvans1986,
+CosgraveDilcher2010,Yeung1989,Sun2010,Sun2011}.
+Second, it describes a single-prime implementation of a general
+polynomial-matrix factorial that can cross isolated nonunit denominators;
+its independent evaluation of the same sums supplies experimental
+controls. Third, it proves a two-digit Euler-number formula for the
+normalized lower-quarter binomial (Theorem~\ref{thm:quarterlift}).
+The published third digit accounts for the first vanishing at a
+Vandiver prime. The next digit measures a separate divisibility
+condition, which the formula makes explicit.
+
+A comparison also requires a way to compute its right-hand side.
+For a normalized eigenform, the Fourier coefficient and the ordinary
+root of its Hecke polynomial can agree to several digits before they
+separate. Workbench~2.4.0 computes both quantities and records which
+entered a comparison. We use this distinction to revisit
+Kilbourn's supercongruence in Section~\ref{sec:kilbourn-example}.
+
+\paragraph{Related computational work.}
+\citet{BostanGaudrySchost2007} give a baby-step/giant-step method for
+polynomial recurrences. \citet{Harvey2007} uses fast interval products
+in large characteristic, and \citet{Harvey2014} shares products across
+primes in average-polynomial-time point counting.
+For a fixed hypergeometric motive, \citet{CostaKedlayaRoe2020,CostaKedlayaRoe2025}
+compute Frobenius traces at all good primes up to \(X\), first modulo \(p\)
+and then modulo \(p^e\) for fixed \(e\), in time quasilinear in \(X\).
+Their timings compare Sage and Magma. PARI/GP also computes local Euler
+factors of hypergeometric motives via \code{hgmeulerfactor} \citep{PARIHGM}. The query here specifies an arbitrary admissible
+rational prefix and polynomial weight at one prime and returns the
+terminal term along with the sum. A sweep repeats this query at
+individual primes. The two specifications give different opportunities
+for sharing work. Our timings compare methods on identical arithmetic
+outputs, and our experiments use precision-tracked comparisons and
+per-prime records to distinguish a theorem's predicted digits from
+the digits left to measure.
+
+\section{Evaluation contract and supported workloads}\label{sec:contract}
+
+Fix an odd prime \(p\), and write \(h=(p-1)/2\), \(F=p-1\), and
+\[
+  C(k)=\cb{k},\qquad \rho_k=\frac{C(k)}{4^k},\qquad
+  a_k=\frac{C(k)}{8^k},\qquad W_r(k)=(2k+1)^r-(2k)^r .
+\]
+For a sequence \(u_k\) and a weight \(P(k)\), the two outputs are
+\begin{equation}
+  S=\sum_{k=0}^{m}P(k)u_k,\qquad T=u_m.                 \label{eq:contract}
+\end{equation}
+The cutoff \(m\) is inclusive. \emph{Half} uses \(m=h\) and \(h+1\)
+summands. \emph{Full} uses \(m=F\), equivalently the input fraction
+\code{1/1}, and \(p\) summands. The last term \(T\) is the sequence value
+before the extra polynomial weight. An unweighted sum has \(P=1\)
+even when the sequence contains a geometric factor such as \(8^{-k}\).
+
+The domain is the localization \(\Z_{(p)}\) of \(\Z\) at \(p\), viewed
+inside \(\Q\). A \(p\)-integral rational \(x=n/d\), with \(p\nmid d\)
+after cancellation, has canonical residue \(nd^{-1}\bmod p^e\) in
+\([0,p^e)\). A query specifies a sum exponent \(e_S\) and, when requested,
+a last-term exponent \(e_T\). A complete pair at common precision
+\(p^e\) has \(e_S=e_T=e\). The separate exponents are essential at
+Half, where \(S\) can be known to more digits than \(T\). A result
+modulo \(p^e\) reduces to every smaller positive exponent for the
+same prime, weight and cutoff.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Curated Workbench endpoints. Entries are maximal exponents of \(p\).
+The rightmost column gives the maximum exponent of the Half sum.}\label{tab:routes}
+\begin{tabularx}{\linewidth}{@{}P{.22\linewidth}Y P{.235\linewidth}cc@{}}
+\toprule
+Summand & Inclusive cutoff \(m\) & Prime condition & Pair \(e\) & Half \(e_S\)\\
+\midrule
+\(a_k\) & \(h,F\); \(h\pm3\); \(F-3\) & \(p\ge3;\ p\ge7;\ p\ge5\) & 2 & \\
+\(\rho_k\), \((1-2k)a_k\) & \(h\) & \(p\ge5\) & 3 & 4\\
+Same linear families & \(F\) & \(p\ge5\) & 4 & \\
+Same linear families & \((p-1)/4\) & \(p\equiv1\pmod4\) & \(2,\ 3^{*}\) & \\
+Same linear families & \(3(p-1)/4\), \(2(p-1)/3\) &
+ \(p\equiv1\pmod4,\ p\equiv1\pmod6\), respectively & 3 & \\
+\(W_r(k)\rho_k^r\) & \(h\), \(r=3,5,6,7\) & \(p\ge5\) & 3 & \(6,8,8,8\)\\
+\(W_3(k)\rho_k^3\) & \(F,\ F-3,\ h+3\) & \(p_{\min}=5,11,7\), resp. & 6 & \\
+\(W_5(k)\rho_k^5\) & \(F,\ F-3,\ h+3\);
+ \(2p-1,\ 2p-4,\ 3p-1\) &
+ \(p_{\min}=5,11,7\) in each triple & 8 & \\
+\(W_6(k)\rho_k^6\) & \(3(p-1)/4,\ 2(p-1)/3\) &
+ \(p\equiv1\pmod4,\ p\equiv1\pmod6\), respectively & 8 & \\
+\(W_r(k)\rho_k^r\) & \(F\), \(r=6,7\) & \(p\ge5\) & 8 & \\
+\(W_3(k)\rho_k^3\) & \(p^2-1\) & \(p\ge5\) & 8 & \\
+\(W_5(k)\rho_k^5\) & \(p^2-1,\ p^2-4,\ 2p^2-1\) &
+ \(p_{\min}=5,11,5\), resp. & 8 & \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\(^*\) Requires an independently supplied or computed \(E_{p-3}\bmod p\).
+For a mixed-precision Half result, \(e_T\) remains at most 3. The reference
+evaluator extends several of the \(p^8\) ceilings (Appendix~\ref{app:register}).
+\end{minipage}
+\end{table}
+
+An endpoint \(\ell p^d-1-b\) has multiplier \(\ell\), depth \(d\)
+and fixed offset \(b\). The power routes require \(p>2\ell\) and
+\(0\le b<h\). The general evaluator also accepts rounded cutoffs
+\(m=\lfloor c(p-1)\rfloor\), \(0\le c\le1\).
+
+The companion Python reference exposes the deeper precisions in
+Appendix~\ref{app:register}. Table~\ref{tab:routes} describes the
+curated software routes; the lower-quarter theorem in
+Section~\ref{sec:lift} also gives an expression test at \(p^4\)
+when a two-digit Euler combination is available.
+
+\FloatBarrier
+\section{Mathematics of the endpoint evaluator}\label{sec:endpoints}
+
+\subsection{Exact telescopes and valuation gain}
+
+The binomial recurrence
+\begin{equation}
+  \frac{\rho_k}{\rho_{k-1}}=\frac{2k-1}{2k},\qquad
+  \frac{a_k}{a_{k-1}}=\frac{2k-1}{4k},\qquad k\ge1,   \label{eq:ratio}
+\end{equation}
+is an identity over \(\Q\). Its telescoping consequences therefore
+hold before taking any modular inverses.
+
+\begin{proposition}\label{prop:telescope}
+For any nonnegative \(m\) and positive integer \(r\),
+\begin{align}
+  \sum_{k=0}^m W_r(k)\rho_k^r &= (2m+1)^r\rho_m^r,      \label{eq:tel}\\
+  \sum_{k=0}^m (1-2k)a_k    &= (2m+1)a_m.              \label{eq:tela}
+\end{align}
+For \(r=1\), \eqref{eq:tel} gives the unweighted sum of \(\rho_k\).
+\end{proposition}
+\begin{proof}
+For \(k\ge1\), \((2k)^r\rho_k^r=(2k-1)^r\rho_{k-1}^r\). Subtracting
+this from \((2k+1)^r\rho_k^r\) gives the summand as a consecutive
+difference. Its initial value at \(k=0\) is \(1\), which equals
+\((2\cdot0+1)^r\rho_0^r\). For \eqref{eq:tela}, the difference is
+\((2k+1)a_k-(2k-1)a_{k-1}=(2k+1-4k)a_k\), again with initial value
+\(1\).
+\end{proof}
+
+\citet[Remark~1.3]{Sun2011} credits R.\ Tauraso with the case
+\(r=2\) of \eqref{eq:tel}, whose weight is \(4k+1\).
+The formulas above follow directly from the first-order recurrence.
+In particular, \(W_3(k)=12k^2+6k+1\). This family is specified
+by the weight \(W_r\) and the denominator \(4^{rk}\). A change in the
+weight or the geometric ratio can remove the telescope.
+
+Write \(\rho_m=p^v u\), with \(u\) a unit. Then \(T=p^{rv}u^r\).
+To compute the pair modulo \(p^e\), it suffices to obtain
+\(u\bmod p^{e-rv}\) if \(e>rv\), and both residues are zero when
+\(e\le rv\). For the sum alone, multiplication by
+\((2m+1)^r\) supplies a further \(r\vp(2m+1)\) digits relative to
+the known precision of \(T\). These precision statements follow
+from congruence preservation under integer powers and multiplication.
+They hold even when the exact rational term has a very large numerator.
+
+\subsection{Half, Full and offsets}
+
+Let \(\epsilon=(-1)^h=\leg{-1}\). For \(p\ge5\), Morley's congruence
+in the form
+\begin{equation}
+ C(h)\equiv\epsilon\,4^{p-1}\pmod{p^3},
+ \qquad
+ \rho_h\equiv\epsilon\,4^h\pmod{p^3}                   \label{eq:morley}
+\end{equation}
+gives three digits of the terminal unit \citep{Morley1895}. At Half,
+\(2h+1=p\). Thus \eqref{eq:tel} yields \(S=p^r T\) exactly and
+supports \((e_S,e_T)=(r+3,3)\), subject to the interface ceiling.
+For the linear families, \eqref{eq:tel} and \eqref{eq:tela} give
+\((4,3)\). In the unweighted eighth family the factor \(p\)
+from a telescope is unavailable. The following separate congruences
+supply its sum anchors.
+
+Let \(\chi=\leg{2}\) and \(U_0=0,\ U_1=1,\ U_{n+1}=6U_n-U_{n-1}\).
+The Half and Full anchors for \(A_m=\sum_{k=0}^m a_k\) are
+\begin{equation}
+  A_h\equiv\chi\pmod{p^2},\qquad
+  A_F\equiv\chi+U_{p-\chi}\pmod{p^2}.                 \label{eq:sunanchors}
+\end{equation}
+The first is the reduction of \citet[Theorem~1.2, Eq.~(1.6)]{Sun2011}.
+The second follows from \citet[Theorem~1.1]{Sun2010} with
+denominator base \(8\), since \(\leg{32}=\chi\).
+For \(p\ge5\), Morley gives \(a_h\equiv\epsilon\,2^h\pmod{p^3}\).
+At Full,
+\begin{equation}
+  C(F)=\frac{p}{2p-1}\binom{2p-1}{p-1}
+       \equiv\frac{p}{2p-1}\pmod{p^4}.                 \label{eq:wolst}
+\end{equation}
+The congruence uses \(\binom{2p-1}{p-1}\equiv1\pmod{p^3}\)
+for \(p\ge5\) \citep{Wolstenholme1862,Mestrovic2012}.
+Since \(8^{p-1}\equiv1\pmod p\), \(a_F\equiv -p\pmod{p^2}\).
+At \(p=3\) the anchor values for this family follow from
+\(C(0)=1,\ C(1)=2,\ C(2)=6\).
+
+For each supported shifted cutoff, the algorithm either extends the
+prefix from the Half anchor by \eqref{eq:ratio}, adding the successive
+terms, or steps backwards from Half or Full, subtracting the terms
+removed. A forward step uses the unit denominator \(4k\) for \(k<p\).
+At \(k=h+1\) the forward numerator is \(p\), increasing the term valuation without a loss of precision. A backwards step divides by
+\(2k-1\), so backwards walks from Full stay strictly above that crossing.
+The algorithm chooses Full when \(m>h\) and \(F-m<m-h\), and Half in every other case. In particular \(p=5\) gives \(F-3=1<h=2\),
+so a single backwards step from Half reaches the requested cutoff.
+Here the divisor is \(2h-1=3\). The anchor choice keeps every backward divisor prime to \(p\).
+The Lucas term in \eqref{eq:sunanchors} can be obtained by powering
+the companion matrix \(\left(\begin{smallmatrix}6&-1\\1&0\end{smallmatrix}\right)\).
+The implementation doubles via \(U_{2n}=U_n(2U_{n+1}-6U_n)\) and
+\(U_{2n+1}=U_{n+1}^2-U_n^2\), the equivalent scalar recurrences.
+
+At \(m=h+3\) in a power family, a forward step gives
+\[
+  \frac{\rho_{h+1}}{p}=\frac{\rho_h}{p+1}
+  \equiv\frac{\epsilon\,4^h}{p+1}\pmod{p^3}.
+\]
+The two subsequent ratios in \eqref{eq:ratio} are units. Consequently
+\(v=1\), and three unit digits determine the pair modulo \(p^{r+3}\)
+at this endpoint.
+
+\subsection{Prime-power depth}\label{sec:depth}
+
+Let \(f=\ell p^d-1\) with \(\ell,d\ge1\), \(p\ge5\), and \(p>2\ell\).
+Put \(n=f+1\). The exact factorial identity
+\[
+ C(f)=\frac{n}{2(2n-1)}\binom{2n}{n}
+\]
+and the congruence \(\binom{ap}{bp}\equiv\binom ab\pmod{p^3}\)
+for \(p\ge5\) give the unit formula
+\begin{equation}
+ \frac{\rho_f}{p^d}\equiv
+ \frac{\ell\binom{2\ell}{\ell}}{2(2f+1)}\,4^{-f}\pmod{p^3}.
+                                                               \label{eq:deep}
+\end{equation}
+Here the Jacobsthal--Ljunggren congruence is iterated \(d\) times
+\citep{Mestrovic2012}. Since \(2\ell<p\) and \(2f+1\equiv-1\pmod p\),
+the right-hand side is a unit. This proves \(\vp(\rho_f)=d\)
+and gives three digits of its unit part. For \(m=f-b\), \(b<h\),
+the factors \(2k\) and \(2k-1\) for \(m<k\le f\) are units,
+so \eqref{eq:ratio} transports the same precision and valuation to
+the shifted endpoint. Combining \eqref{eq:deep} with \eqref{eq:tel}
+gives the complete pair modulo \(p^{dr+3}\). For example,
+the cube at \(p^2-1\) has a \(p^6\) factor in \(T\) and is
+computable modulo \(p^9\). The fifth power at that index has a
+\(p^{10}\) factor and is computable modulo \(p^{13}\).
+
+\subsection{Exact lower quarter and its Euler correction}\label{sec:quarter}
+
+Let \(p\equiv1\pmod4,\ q=(p-1)/4,\ p=A^2+B^2\), with
+\(A\equiv1\pmod4\). Define \(t=2A\) and the Fermat quotient
+\(Q_p=(2^{p-1}-1)/p\). Set \(E=E_{p-3}\bmod p\), where the Euler
+numbers are defined by
+\[
+   \frac{1}{\cosh z}=\sum_{j\ge0} E_j\frac{z^j}{j!},
+   \qquad E_0=1,\quad E_2=-1,\quad E_4=5 .
+\]
+Here \(C(q)=\binom{2q}{q}=\binom{(p-1)/2}{(p-1)/4}\), the binomial in the published theorems. The endpoint formulas are
+\begin{align}
+  C(q)&\equiv \left(t-\frac p t\right)
+                    \left(1+\frac{pQ_p}{2}\right)\pmod{p^2},
+                                                             \label{eq:cde}\\
+  C(q)&\equiv \left(t-\frac p t-\frac{p^2}{t^3}\right)
+              \left(1+\frac{pQ_p}{2}
+                    +\frac{p^2(2E-Q_p^2)}{8}\right)\pmod{p^3}.
+                                                             \label{eq:cd}
+\end{align}
+These are the results of \citet{ChowlaDworkEvans1986} and
+\citet[Theorem~3]{CosgraveDilcher2010}, respectively.
+The signed component \(A\) agrees with Gauss's normalization
+\(C(q)\equiv2A\pmod p\).
+The Fermat quotient is needed modulo \(p\) in \eqref{eq:cde}
+and modulo \(p^2\) in \eqref{eq:cd}. Both are computed by first
+reducing the numerator one digit higher before dividing by \(p\).
+The terminal terms are obtained by multiplying by \(4^{-q}\)
+or \(8^{-q}\), then \eqref{eq:tel} or \eqref{eq:tela} gives \(S\).
+
+Lehmer's harmonic congruence works for both odd prime classes
+when \(p\ge5\) \citep[Eq.~(20)]{Lehmer1938}.
+With \(q_0=\lfloor p/4\rfloor\) and
+\(H_j^{(s)}=\sum_{k=1}^{j}k^{-s}\), it is
+\begin{equation}
+    H_{q_0}^{(2)}\equiv4\epsilon E\pmod p.             \label{eq:lehmer}
+\end{equation}
+For an efficient direct calculation, take three coefficients
+\((a,b,c)\) of \(\prod_{k=1}^{q_0}(k+X)\bmod (X^3,p)\).
+Each new factor \(k+X\) maps
+\((a,b,c)\mapsto(ka,kb+a,kc+b)\). The constant coefficient
+is a unit and
+\begin{equation}
+ H_{q_0}^{(2)}\equiv (b/a)^2-2c/a\pmod p.             \label{eq:eulerprod}
+\end{equation}
+This follows by expanding the first and second elementary symmetric
+functions in \(1,\tfrac12,\ldots,\tfrac1{q_0}\). The loop takes
+\(O(p)\) modular arithmetic operations and one inversion. The native
+Euler preset also has a block-product route for large \(p\),
+using the same truncated polynomial ring. An independent Harvey/NTL
+control obtains \(H_{q_0}^{(2)}\) from
+\[
+    \frac{P(p)P(-p)}{P(0)^2}
+     =\prod_{k=1}^{q_0}(1-p^2/k^2)\equiv1-p^2 H_{q_0}^{(2)}\pmod{p^4},
+    \qquad P(x)=\prod_{k=1}^{q_0}(k+x).
+\]
+In each approach, Euler-residue preparation is part of the end-to-end
+cost when \eqref{eq:cd} is used without a supplied value. The exact
+lower-quarter binomial formula has the class restriction
+\(p\equiv1\pmod4\). Evaluating \(E\) alone by
+\eqref{eq:lehmer} is available in both classes.
+
+\subsection{The fourth digit at the lower quarter}\label{sec:lift}
+
+Write \(R\in\Z_p^\times\) for the root of \(X^2-2AX+p\) congruent to
+\(2A\bmod p\), and set \(G=\chi 2^h\). Since \(G^2=1+pQ_p\) and
+\(G\equiv1\pmod p\), division by \(RG\) removes the two elementary
+factors in \eqref{eq:cd}. In fact \(R\equiv t-p/t-p^2/t^3\pmod{p^3}\).
+The same normalization also isolates the next digit.
+
+\Needspace{10\baselineskip}
+\begin{theorem}\label{thm:quarterlift}
+For every prime \(p=4q+1\), put
+\[
+ N_p=\frac{\binom{2q}{q}}{RG},\qquad K_p=2E_{p-3}-E_{2p-4}.
+\]
+In the Euler-number convention \(E_2=-1\),
+\begin{equation}
+                 N_p\equiv1+\frac{p^2}{4}K_p\pmod{p^4}.
+                 \label{eq:lift}
+\end{equation}
+In particular \(N_p\equiv1+p^2E_{p-3}/4\pmod{p^3}\).
+\end{theorem}
+
+\begin{proof}
+Put \(t_0=1/4,\ u=p/4\) and write \(\Gamma=\Gamma_p\) for Morita's
+gamma function. We use its congruence preservation and the identities
+\[
+ \frac{\Gamma(x+1)}{\Gamma(x)}=
+ \begin{cases}-x,&x\in\Z_p^\times,\\-1,&x\in p\Z_p,\end{cases}
+ \qquad \Gamma(x)\Gamma(1-x)=(-1)^{a_0(x)},
+\]
+where \(a_0(x)\in\{1,\ldots,p\}\) represents \(x\bmod p\);
+see \citet{Morita1975}, \citet[Eq.~(2.8)]{CosgraveDilcher2010}, and
+\citet[\S3, Eqs.~(3.3)--(3.4)]{CostaKedlayaRoe2025}.
+In our sign convention \citet[Corollary~1]{CosgraveDilcher2010} gives
+\(\Gamma(1/2)/\Gamma(3/4)^2=-R\).
+Indeed, with \(w=p/(2A)^2\), their expansion is
+\(-2A(1-\sum_{j\ge1}\tfrac1j\binom{2j-2}{j-1}w^j)\).
+The sum is \((1-\sqrt{1-4w})/2\), with the square root congruent to
+1 modulo \(p\), which selects the stated unit root. Reflection gives
+\(\Gamma(1/2)^2=(-1)^{(p+1)/2}=-1\) and \(\Gamma(t_0)^2\Gamma(1-t_0)^2=1\);
+hence \(R=\Gamma(t_0)^2/\Gamma(1/2)\).
+
+Now \(\chi=(-1)^q\) and \(G=\chi4^q\). In the ratio
+\(\binom{2q}{q}/G=\chi(1/2)_q/q!\), all the factors are units.
+The recurrence and \(\Gamma(1)=-1\) give
+\(-\chi\Gamma(t_0+u)/(\Gamma(1/2)\Gamma(q+1))\).
+Since \(-q=t_0-u\), reflection at \(q+1\) absorbs the sign
+\((-1)^{q+1}=-\chi\). Consequently
+\[
+ N_p=F(t_0),\qquad
+ F(x)=\frac{\Gamma(x+u)\Gamma(x-u)}{\Gamma(x)^2}.
+\]
+The three arguments are congruent modulo \(p\), so \(F(x)\equiv1\pmod p\)
+and reflection gives \(F(1-x)=F(x)^{-1}\).
+The step quotient \(F(x+1)/F(x)\) equals \(1-u^2/x^2\) on units
+and equals 1 on \(p\Z_p\). Let \(M=(p^4+1)/2\). Since
+\(t_0+M\equiv1-t_0\pmod{p^4}\), multiplying the steps gives
+\begin{equation}
+ N_p^{-2}\equiv\prod_{j=0}^{M-1}{}'
+     \left(1-\frac{p^2}{(4j+1)^2}\right)
+ \equiv 1-p^2\sum_{j=0}^{M-1}{}' (4j+1)^{-2}\pmod{p^4}.
+ \label{eq:gammaproduct}
+\end{equation}
+A prime on a sum or product omits indices with nonunit denominator.
+All cross-products in the last expansion are divisible by \(p^4\).
+
+To identify the reciprocal sum, take \(L=p\) or \(p^4\). The finite
+geometric progression gives the formal power series identity
+\[
+ \sum_{k=0}^{L-1}(-1)^k e^{(2k+1)z}
+          =\frac{1+e^{2Lz}}{2\cosh z}.
+\]
+For even \(n\ge2\), the coefficient of \(z^n/n!\) on the right
+is \(E_n\bmod p^2\): the linear correction contains \(E_{n-1}=0\)
+and higher corrections contain \(L^2\). For a unit \(b\),
+\[
+ 2b^{p-3}-b^{2p-4}=b^{-2}\{1-(b^{p-1}-1)^2\}
+                      \equiv b^{-2}\pmod{p^2}.
+\]
+Both powers vanish modulo \(p^2\) for a nonunit, also when \(p=5\).
+Combining the two even exponents yields
+\begin{equation}
+ K_p\equiv\sum_{k=0}^{L-1}{}'(-1)^k(2k+1)^{-2}\pmod{p^2}.
+ \label{eq:signedpower}
+\end{equation}
+For \(L=p^4\) the corresponding sum with all signs positive is zero
+modulo \(p^2\): each unit residue of \(2k+1\bmod p^2\) occurs
+\(p^2\) times. Thus the alternating sum is twice its even-index part.
+That part is exactly the reciprocal sum in \eqref{eq:gammaproduct}.
+It follows that \(N_p^{-2}\equiv1-p^2K_p/2\pmod{p^4}\).
+Both \(N_p\) and \(1+p^2K_p/4\) are 1 modulo \(p\) and have this same
+inverse square modulo \(p^4\). Their sum is a unit, so they agree
+modulo \(p^4\). Finally the finite power sums for \(E_{p-3}\) and
+\(E_{2p-4}\) agree modulo \(p\) by Fermat's theorem, proving the last
+assertion.
+\end{proof}
+
+Theorem~\ref{thm:quarterlift} also gives an endpoint formula. Given
+\(K_p\bmod p^2\), the two terminal terms satisfy
+\[
+ \rho_q\equiv\chi R\left(1+\frac{p^2K_p}{4}\right),\qquad
+ a_q\equiv 2^{-q}\rho_q\pmod{p^4}.
+\]
+Multiplication by \(2q+1\) then gives the corresponding sums in
+Proposition~\ref{prop:telescope}. The conditional endpoint cost is
+\(O(\log p)\) arithmetic operations, in expectation when finding the
+square component. Computing the Euler input has its own cost.
+
+The normalized expression in \eqref{eq:lift} was suggested by the
+referee's lattice experiment. Cosgrave and Dilcher explicitly discuss
+extension to \(p^4\) after their proof of Theorem~7.
+Related Gauss and Jacobi binomial congruences are developed by
+\citet{AlShaghayDilcher2016}. The proof above identifies the fourth
+digit with an ordinary Euler-number combination at two-digit precision.
+The length-\(p^4\) product establishes the identity. For numerical
+checks, \eqref{eq:signedpower} with \(L=p\) suffices.
+
+\subsection{Reflection to the upper quarter and two-thirds}\label{sec:reflection}
+
+An elementary reflection of a factorial quotient recovers the upper
+terminal binomial from two digits of a lower one. First let \(m=p-1-q>h\) and
+\(b=2q+1\), so \(q\ge0\), \(b<p\), and \(\vp(C(m))=1\).
+The latter follows because \((2m)!\) contains one factor \(p\)
+and \(m!\) is a unit. Write
+\(\mathcal W_p=\binom{2p-1}{p-1}\).
+Factoring \((2m)!\) relative to \((2p-1)!\) gives
+\begin{equation}
+ \frac{C(m)}p
+   = \mathcal W_p\,
+     \frac{\bigl(\prod_{i=1}^{q}(p-i)\bigr)^2}
+          {\prod_{i=1}^{b}(2p-i)}
+   \equiv -\frac{1+2p(H_b^{(1)}-H_q^{(1)})}{b\,C(q)}\pmod{p^2}.
+                                                               \label{eq:reflection}
+\end{equation}
+To see the last equality, expand the numerator and denominator
+products to first order in \(p\), use \(\mathcal W_p\equiv1\pmod{p^2}\)
+and note that \(b\) is odd. The constant factorial quotient is
+\(-q!^2/b!=-1/(b\,C(q))\).
+
+For \(q=(p-1)/4\), \(m=3(p-1)/4\) and \(b=h+1\).
+Lehmer gives \(H_h^{(1)}\equiv-2Q_p\) and
+\(H_q^{(1)}\equiv-3Q_p\pmod p\), so
+\(H_b^{(1)}-H_q^{(1)}\equiv Q_p+2\pmod p\).
+Use \eqref{eq:cde} for \(C(q)\).
+For \(q=(p-1)/3,\ p\equiv1\pmod6\),
+\(m=2(p-1)/3\) and \(b=p-q\). Reflecting the last \(q-1\) terms
+of \(H_{p-1}^{(1)}\equiv0\pmod p\) gives
+\(H_b^{(1)}\equiv H_{q-1}^{(1)}\), so the difference
+is \(-1/q\equiv3\pmod p\).
+The Evans--Yeung binomial input is
+\[
+   C(q)\equiv-\tau+\frac p\tau\pmod{p^2},\qquad
+   4p=\tau^2+3s^2,\quad \tau\equiv1\pmod3,\quad s\equiv0\pmod3,
+\]
+as in \citet{Yeung1989} and \citet[Theorem~5]{CosgraveDilcher2010}.
+Thus both fractional routes compute \(C(m)/p\bmod p^2\)
+without a long harmonic enumeration. Multiplying by the geometric
+factor and restoring \(p\) gives the linear pairs modulo \(p^3\).
+For the weighted sixth powers, \(\vp(T)=6\), so the same two
+unit digits give the pair modulo \(p^8\).
+
+\subsection{Quadratic forms and exactness of randomized searches}\label{sec:forms}
+
+The required representations are obtained by Cornacchia descent
+\citep{Cohen1993}. Given \(x^2\equiv-D\pmod p\) with \(D=1\) or \(3\),
+take the lesser of the two opposite roots and run Euclidean
+remainders from \(p\) and that root until the current remainder \(u\)
+satisfies \(u^2\le p\). Verify \(p=u^2+Dv^2\) by integer square root.
+For \(D=1\), choose the sign of the odd component to enforce
+\(A\equiv1\pmod4\).
+For \(D=3\), the three pairs
+\((2u,2v),(u+3v,u-v),(u-3v,u+v)\) each represent \(4p\).
+Choose the pair with second component divisible by 3, then sign
+the first component to give \(\tau\equiv1\pmod3\).
+
+For \(D=1\) a uniform nonresidue raised to \((p-1)/4\) gives
+a square root of \(-1\). For \(D=3\) the code samples \(a\) until
+\(c=a^2+3\) is a nonsquare, then computes
+\((a+\sqrt c)^{(p+1)/2}\) in \(\Fp[\sqrt c]\).
+The Frobenius conjugate of \(a+\sqrt c\) is \(a-\sqrt c\),
+whose product with it is \(-3\). This is Cipolla's algorithm. For
+\(x=(a+\sqrt c)^{(p+1)/2}\) we have \(x^2=-3\) and
+\(x^{p-1}=(-3)^{(p-1)/2}=1\) since \(p\equiv1\pmod6\).
+Thus \(x^p=x\), so \(x\in\Fp\).
+The expected number of trials is bounded. For the latter search,
+\(\sum_{a\in\Fp}\leg{a^2+3}=-1\) since
+\((y-a)(y+a)=3\) has \(p-1\) solutions in \((a,y)\), and
+\(a^2+3=0\) has two solutions. Each accepted root and
+representation is verified exactly. The uncapped Python search repeats
+until success. The browser samples a bounded number of candidates and reports exhaustion if none succeeds. The exact probabilities are given in Appendix~\ref{app:reproduce}.
+
+\Needspace{9\baselineskip}
+\section{General hypergeometric sums}\label{sec:general}
+
+\subsection{Rational input and polynomial transitions}
+
+Let \((x)_k=x(x+1)\cdots(x+k-1)\) with \((x)_0=1\).
+Let the rational upper parameters be \(\alpha_1,\ldots,\alpha_{n_u}\)
+and the rational lower parameters be \(\beta_1,\ldots,\beta_{n_l}\).
+For rational \(z\) and a rational polynomial \(P(k)\), the query has
+\begin{equation}
+  u_k=z^k\frac{\prod_{i=1}^{n_u}(\alpha_i)_k}
+                   {k!\prod_{j=1}^{n_l}(\beta_j)_k},\qquad
+  S=\sum_{k=0}^{m}P(k)u_k,\quad T=u_m.                \label{eq:hyper}
+\end{equation}
+The input uses exact fractions and permits empty upper or lower lists.
+All rational input denominators must be units at \(p\). A zero of
+a lower rising factorial in the requested interval is an invalid input.
+Uncancelled common factors are supported on this domain. Leaving
+them in can introduce extra singular steps, as in Section~\ref{sec:singbench}.
+Cancelling an exact lower zero would instead define a different input. The evaluator
+requires every retained \(u_k\) to be \(p\)-integral. It reports a
+domain error if this fails, even when a weighted sum could be
+defined under weaker conditions.
+
+Since \((1/2)_k/k!=C(k)/4^k\), upper parameters \(1/2\) repeated
+\(r\) times and lower parameters \(1\) repeated \(r-1\) times give
+\(u_k=z^k\rho_k^r\). Thus the unweighted eighth family has one upper
+parameter \(1/2\), no lower parameters and \(z=1/2\).
+A weighted Ramanujan sum with \(u_k=C(k)^3/256^k\) uses three copies
+of \(1/2\), two copies of \(1\), \(z=1/4\) and \(P(k)=6k+1\).
+
+Write the exact consecutive ratio, before reduction, as \(N(k)/D(k)\).
+The polynomial factors come from
+\[
+  \frac{N(k)}{D(k)}
+     =\frac{z\prod_i(k-1+\alpha_i)}{k\prod_j(k-1+\beta_j)},
+     \qquad k\ge1 ,
+\]
+by clearing rational input denominators. When \(D(k)\) is a unit, let
+\[
+  M(k)=
+  \begin{pmatrix} N(k) & 0\\ P(k)N(k)&D(k)\end{pmatrix}
+  \quad\text{over } R_e=\Z/p^e\Z .
+\]
+Then \((u_k,S_k)^\mathsf{T}=D(k)^{-1}M(k)(u_{k-1},S_{k-1})^\mathsf{T}\),
+with \((u_0,S_0)=(1,P(0))\). The representation stores the three
+nonzero entries of a triangular matrix. For an interval \(I\) of unit
+denominators it multiplies the \(M(k)\) in time order and scales by
+\((\prod_{k\in I}D(k))^{-1}\). The product gives the same state as the
+individual updates by induction. This allows one inversion per
+product in place of one per term.
+
+\subsection{Block interpolation over \texorpdfstring{\(R_e\)}{the residue ring}}\label{sec:bgs}
+
+The compiled evaluator uses polynomial matrix factorials in the sense
+of \citet{BostanGaudrySchost2007}. Here is the construction for one
+regular interval, after shifting its first step to index 1. If
+\(\delta\) bounds the entry degrees of \(M\), define
+\[
+  B_s(x)=M(x+s)\cdots M(x+1),\qquad \deg B_s\le \delta s .
+\]
+If \(K=\lfloor L/s\rfloor\), the interval acts on a column state by
+\[
+ M(L)\cdots M(Ks+1)\,B_s((K-1)s)\cdots B_s(s)B_s(0).
+\]
+The rightmost factor acts first. The leading product contains the
+\(L-Ks\) leftover steps and is the identity when \(s\mid L\).
+The power-of-two block length \(s\) is chosen with
+\(\delta s^2\le L\) and \(4\delta s^2+s<p\) for interval length \(L\)
+when a block of length greater than 1 is used.
+
+The sample values of \(B_j(si)\) at \(i=0,\ldots,\delta j\)
+determine the entries as polynomials in \(i\) when the grid
+differences are units. Starting with \(j=1\), double \(j\) using
+\[
+  B_{2j}(si)= B_j(si+j)B_j(si).
+\]
+Obtain both lists on the larger grid by shifting the samples of
+\(B_j(si)\), then multiply pointwise in the displayed order.
+At \(j=s\) shift once more to supply any remaining full blocks.
+For a single polynomial \(f\) of degree at most \(n\), the evaluation
+shift uses
+\begin{equation}
+ f(x)=\prod_{j=0}^{n}(x-j)
+       \sum_{i=0}^{n}\frac{(-1)^{n-i}f(i)}{i!(n-i)!(x-i)}.
+                                                               \label{eq:shift}
+\end{equation}
+All inverses in \eqref{eq:shift} concern node and target
+differences. With these units the Lagrange basis proof works
+over \(R_e\) because the Vandermonde determinant at the nodes is a unit.
+For consecutive targets \(x,x+1,\ldots\), the inner sums come
+from a convolution. Prefix products and one inverse give all
+inverses in a shift. In particular, if \(d_1,\ldots,d_n\) are
+units, multiplying the inverse of \(\prod_i d_i\) by each product
+with \(d_i\) omitted yields \(d_i^{-1}\). A prefix list and one
+backwards pass implement this with linear work.
+
+To verify invertibility, consider a regular series interval of length \(L\).
+The factor \(k\) in the denominator of \eqref{eq:hyper} puts every
+multiple of \(p\) among the singular indices, so \(L\le p-1\).
+Take \(s>1\) and put \(n=\delta j\) at a doubling step
+\(1\le j\le s/2\). Node factorials through \(\delta s\) are units
+by \(4\delta s^2+s<p\). Integer extrapolation in the doubling step
+uses targets \(n+1,\ldots,2n\) and nodes \(0,\ldots,n\), so every
+difference is in \([1,2n]\subset[1,p-1]\).
+For the shifted grid the differences are \(k-i+j/s\), with
+\(0\le k\le2n\) and \(0\le i\le n\). After multiplication by the unit \(s\),
+the integer \(s(k-i)+j\) is not divisible by \(s\), since \(1\le j\le s/2\), and
+\[
+  |s(k-i)+j|\le 2\delta j s+j\le\delta s^2+s/2<p .
+\]
+Finally, the integer targets after the last doubling run from
+\(\delta s+1\) to \(K-1\) if any are needed. Their differences
+from the original nodes are positive and bounded by \(K-1<p\).
+This accounts for every inversion. The factor 4 in the implemented
+grid test is a conservative choice. For \(s\ge2\), \(\delta\ge1\) and
+\(L<p\), the weaker \(\delta s^2+s/2<p\) already implies all the
+invertibility inequalities just used.
+The case \(s=1\) uses termwise matrix products.
+
+For convolution, the Go implementation uses Kronecker substitution
+\citep{Harvey2009}. It packs reduced coefficients
+into integer slots. The slot width exceeds the bit length of the
+largest possible coefficient, bounded by the number of summands times
+\((p^e-1)^2\). Integer multiplication gives the convolution coefficients
+without carry between slots, after which each is reduced modulo \(p^e\).
+
+The same block routine handles the coefficient triple in
+\eqref{eq:eulerprod} and scalar products. It computes the fourth-digit
+quarter control from \(\prod_{k=1}^q(q+k)/k\), and the corresponding
+Wolstenholme binomial from \(\prod_{k=1}^{p-1}(p+k)/k\).
+
+\subsection{Isolated singular steps and exact termination}\label{sec:singular}
+
+If a lower factor or \(k\) is divisible by \(p\), division in \(R_e\)
+is unavailable. For a nonzero exact term write \(u_k=p^{v_k}\eta_k\)
+with \(\eta_k\) a unit. The engine retains \(v_k\) exactly and
+\(\eta_k\bmod p^e\). At a singular step factor
+\(N(k)=p^\mu N_0,\ D(k)=p^\nu D_0\) using the exact integers.
+Update
+\begin{equation}
+ v_k=v_{k-1}+\mu-\nu,\qquad
+ \eta_k\equiv \eta_{k-1} N_0D_0^{-1}\pmod{p^e}.
+                                                               \label{eq:valuationstep}
+\end{equation}
+A negative valuation is a domain error. The contribution at \(k\) is
+\(P(k)p^{v_k}\eta_k\bmod p^e\). It vanishes when \(v_k\ge e\),
+but the unit part must still be carried. A later denominator factor
+can reduce \(v_k\) below \(e\).
+
+The singular indices come from \(k=0\bmod p\) and the upper and lower
+linear factor roots \(k=1-\alpha_i\) and \(k=1-\beta_j\bmod p\).
+When there is a lower singularity the native evaluator partitions the
+prefix at their union, advances regular intervals by
+Section~\ref{sec:bgs}, and uses \eqref{eq:valuationstep} at the
+isolated steps. For \(p\nmid z\), the valuation is constant on a
+regular interval. The matrix acts on the unit part and its weighted
+subtotal, which is multiplied by \(p^{v_k}\) before addition to the
+sum. For \(p\mid z,\ z\ne0\), the valuation increases on a regular
+interval at a constant positive rate. At most \(e\) nontrivial
+initial steps need termwise treatment there. The remainder advances
+only the unit product, stripping the constant \(p\)-power of \(z\)
+from each update and recording the corresponding increase of valuation.
+When all denominator factors are units, the ordinary matrix product
+can include numerator zeros modulo \(p\) directly.
+
+Both evaluators first validate the entire requested interval \(1\le k\le m\).
+A lower parameter \(\beta=-b\), \(b\in\Z_{\ge0}\), makes the factor
+zero at \(k=b+1\) and is rejected exactly when \(b<m\). This check
+precedes any early termination, including \(z=0\). After validation,
+an upper parameter \(-a\) makes terms with \(k>a\) zero, and \(z=0\)
+leaves only the initial term. The effective product stops at the last
+possibly nonzero term and \(T=0\) whenever the requested endpoint lies
+beyond it. For example, with \(\alpha=-1,\ \beta=-3,\ z=1,\ P=1\),
+the query through \(m=3\) gives \(S=4/3,\ T=0\). The query through
+\(m=4\) encounters the exact lower zero and returns a domain error. This case is distinct from a term vanishing at the selected
+precision. The direct evaluator uses the same valuation invariant
+with one update per term. The compiled evaluator falls back to
+direct tracking for supported shorter singular cases when necessary.
+
+\section{Comparisons and conjecture experiments}\label{sec:comparison}
+
+\subsection{Arithmetic with known precision}
+
+The comparison language combines exact inputs \(p,m,r\) and
+available residues such as \(S,T\) from evaluation A and \(S_2,T_2\)
+from B. The expression variable \(r\) holds the selected power
+in a named power family and is zero for other routes.
+Each residue is represented by a canonical value and a
+known exponent \(a\le8\). For \(x\bmod p^a\), set
+\(\underline v_x=\min(\vp(x),a)\) as determined from this value,
+taking \(\underline v_x=a\) for a zero residue.
+The engine uses the following conservative precision rules for
+two inputs known to exponents \(a,b\), with outputs capped at 8.
+\begin{align*}
+ \operatorname{prec}(x\pm y)&\ge\min(a,b),\\
+ \operatorname{prec}(xy)&\ge\min(a+\underline v_y,b+\underline v_x),\\
+ \operatorname{prec}(x/y)&\ge\min(a,b+\underline v_x)
+               &&\text{if \(y\) is a known unit},\\
+ \operatorname{prec}(x^n)&\ge a+(n-1)\underline v_x
+               &&\text{if \(n\ge1\) is an exact integer}.
+\end{align*}
+For example, the product error can be expanded as
+\(p^a u\, y + p^b v\, x+p^{a+b}uv\). The stated bound follows term by
+term. The division rule uses
+\(y^{-1}-\tilde y^{-1}=(\tilde y-y)/(y\tilde y)\) for unit lifts.
+The power rule follows by factoring a difference of powers.
+A negative exponent requires a known unit. This propagation yields,
+for instance, \(p^2 E\) to precision \(p^3\) from \(E\bmod p\).
+
+Dividing by \(p^j\) is a separate operation. It verifies
+\(x\equiv0\pmod{p^j}\) at available precision \(a>j\), then returns
+\(x/p^j\bmod p^{a-j}\). The two sides of a comparison can have
+different shifts. After normalization they use their common
+precision \(p^e\). Let \(\Delta\) be the canonical residue of their
+difference. If \(\Delta\ne0\), then \(\vp(\Delta)<e\) equals the valuation of
+the underlying discrepancy, and its first differing digit is
+\(\vp(\Delta)+1\), with the units digit numbered 1. If \(\Delta=0\), the
+reported valuation is a lower bound \(e\). The display can show
+ordinary or balanced base-\(p\) digits.
+
+\subsection{Arithmetic invariants and sample design}
+
+The expression variables are evaluated as needed and carry their own
+precision. \(\chi\) denotes \(\leg{2}\), and \code{leg(-2,p)}
+denotes \(\leg{-2}\). The Euler symbol \code{E} denotes the ordinary
+residue in Section~\ref{sec:quarter}, with the sign \(\epsilon\)
+applied separately. With their domain conditions, the functions include
+\[
+ \code{q}(a)=\frac{a^{p-1}-1}{p},\qquad
+ \code{L}(P,Q)=\frac{U_{p-\leg{P^2-4Q}}(P,Q)}{p},
+ \qquad \code{H}(n,s)=\sum_{k=1}^{n}k^{-s},
+\]
+where \(U_{j+1}(P,Q)=P U_j(P,Q)-Q U_{j-1}(P,Q)\) and
+\(U_0=0,\ U_1=1\). The Fermat and Lucas quotients use a
+modulus one digit above the desired quotient. The Lucas call
+requires \(p\nmid Q(P^2-4Q)\). Direct Bernoulli and Euler calls handle small indices; Appendix~\ref{app:reproduce} records their bounds.
+
+\(R\) is the lifted unit root of \(X^2-2AX+p\) at split
+primes, obtained by Newton steps with unit derivative.
+The variables \code{a,b} are the components of \(p=A^2+B^2\)
+from Section~\ref{sec:quarter}, with \(B\ge0\). The variables
+\code{c,d} represent \(p=c^2+3d^2\) with \(c\equiv1\pmod3\)
+and \(d\ge0\) for \(p\equiv1\pmod6\).
+The variable \code{ap} accepts an exact per-prime integer from an
+imported table. With a modular form attached, its value comes from
+the selected Fourier coefficient source in Section~\ref{sec:modforms}.
+
+The general Workbench incorporates the two-digit Euler and Bernoulli
+references introduced in the lift-study companion. The calls are
+\code{Euler2(p-3)}, \code{Euler2(2*p-4)} and \code{Bernoulli2(p-3)}. The Euler calls use the two finite
+power sums from Section~\ref{sec:lift}. For the Bernoulli call,
+Faulhaber's formula gives \(\sum_{k=1}^{p-1}k^{p-3}\equiv
+pB_{p-3}\pmod{p^3}\) for \(p\ge7\). The quadratic term contains a
+Bernoulli number of odd index greater than one, and all later terms
+are integral multiples of \(p^3\), since the indices are below
+\(p-1\) and the Faulhaber divisor \(p-2\) is a unit.
+At \(p=5\) the code uses \(B_2=1/6\). These direct reference
+functions cost \(O(p\log p)\) modular multiplications. A warning
+identifies a comparison or fit whose requested digit is unavailable
+from the one-digit \code{E}. For an imported integer, the user supplies its provenance.
+
+For each residue class the sweep reports the sample size, the minimum
+valuation with its exactness, and a count reaching a specified threshold
+at sufficient precision. For a centered Euler-residue window
+\(|E|\le K\), uniform residues would give an expected count
+\(\sum_p\min(2K+1,p)/p\). Its interpretation depends on the uniform-residue model.
+
+For a threshold \(t\), the extra-digit analysis takes the distinct primes
+with common precision at least \(t\) and discrepancy divisible by \(p^{t-1}\).
+If the next digit is uniform at each such prime and the digits at distinct
+primes are independent, the number reaching \(t\) has a Poisson--binomial
+distribution with mean \(\sum_p 1/p\). The interface computes its upper
+tail for a completed sample. The calculation requires a complete cohort, including eligible primes
+with no hit. In experiment~14 the Full and Half sums for
+\((4k+1)(-1)^k\rho_k^3\) agree modulo \(p^4\), as proved by
+\citet[Theorem~1.1]{SunBauer2012}. Among the 166 primes from 5 through
+997, only 5 and 53 reach \(p^5\). For this sample the model gives a
+mean of 1.36475 hits and a probability of 0.39978 for at least two.
+
+\subsection{Modular relations and holdout checks}\label{sec:relation}
+
+When the difference is divisible by \(p^j\) and known modulo
+\(p^{j+1}\), let \(d(p)=(\Delta/p^j)\bmod p\).
+Given a basis \(f_1(p),\ldots,f_b(p)\), the fitter seeks
+rational coefficients \(c_i/c_0\) satisfying
+\begin{equation}
+    \sum_{i=1}^{b}c_i f_i(p)-c_0\,d(p)\equiv0\pmod p,\qquad p\nmid c_0 .
+                                                              \label{eq:relation}
+\end{equation}
+Rows without the digit or an available feature are counted and
+excluded. The remaining primes are sorted, with the largest reserved
+for validation. The basis builder forms products of user-selected invariants
+and Legendre factors up to a chosen weight. Before fitting, the Workbench
+flags pairs of columns that coincide modulo every training prime.
+Section~\ref{sec:sun-example} gives a case where this determines whether
+two proposed signs can be distinguished. The search uses primitive integer vectors
+\((c_1,\ldots,c_b,c_0)\), \(c_0>0\), with all entries bounded in absolute
+value by the selected height \(H\).
+
+The modular constraints on the integer vector define a lattice.
+Start with \(\Z^{b+1}\). At a training prime, evaluate the linear
+form in \eqref{eq:relation} on the current basis vectors \(v_i\).
+If all values vanish, the constraint holds on the lattice.
+Otherwise choose \(j\) with value \(w_j\ne0\), replace \(v_i\),
+\(i\ne j\), by \(v_i-(w_i/w_j\bmod p)v_j\), and replace \(v_j\) by
+\(p v_j\). The span is contained in the kernel and has index \(p\)
+in the previous lattice. Since a nonzero linear form over \(\Fp\)
+has kernel of index \(p\), the update spans the full intersection.
+Distinct training primes impose simultaneous congruences by the
+Chinese remainder theorem.
+
+The implementation needs only a superset of the feasible vectors for
+candidate generation. It imposes training constraints in descending
+prime order until the product of the effective primes reaches a bit
+length of \(\max(256,4d\lceil\log_2(2H+1)\rceil)\), or the training
+set is exhausted, where \(d=b+1\). The logarithm estimates the bit
+length of the \((2H+1)^d\) coefficient box; the factor 4 and 256-bit
+floor are implementation heuristics for choosing when to reduce.
+Changing them changes search cost and can affect budget exhaustion.
+Every feasible vector remains in the lattice, and each candidate is
+checked on all primes, so a completed search has the same guarantee. Exact LLL with parameter \(3/4\) reduces its basis
+\citep{LenstraLenstraLovasz1982}.
+
+Enumeration is a Fincke--Pohst sphere search \citep{FinckePohst1985}
+with nearest-first branching. Here are the actual bounds used by the
+integer implementation. Write the reduced basis as \(v_0,\ldots,v_{d-1}\),
+let \(D_j\) be the Gram determinant of its first \(j\) vectors
+(\(D_0=1\)), and put \(\lambda_{ij}=D_{j+1}\mu_{ij}\), with
+\(\mu_{ij}\) the Gram--Schmidt coefficients. Fraction-free
+Gram--Schmidt produces the integer \(D_j,\lambda_{ij}\).
+At level \(j=d-1,\ldots,0\), write \(c=-\sum_{i>j}z_i\lambda_{ij}\).
+For remaining squared radius \(r\), the contribution of the coordinate
+\(z_j\) to the squared norm is
+\[
+  \frac{(D_{j+1} z_j-c)^2}{D_jD_{j+1}} .
+\]
+Indeed \(\|v_j^*\|^2=D_{j+1}/D_j\) and the orthogonal coefficient
+is \(z_j-c/D_{j+1}\). With
+\(w=\lfloor\sqrt{\lfloor rD_jD_{j+1}\rfloor}\rfloor\), the search
+visits every integer from
+\(\lceil(c-w)/D_{j+1}\rceil\) through
+\(\lfloor(c+w)/D_{j+1}\rfloor\), nearest to \(c/D_{j+1}\) first.
+It subtracts the displayed contribution using exact rational
+arithmetic and recurses. The initial squared radius \(dH^2\)
+contains the entire coefficient box. At a leaf, the program reconstructs
+\(\sum_i z_i v_i\), enforces the box, primitivity and positive
+denominator, and checks all training and holdout constraints and
+the invertibility of the denominator. Reduced basis vectors are also
+tested at the outset and duplicate vectors counted once.
+
+With \code{complete=true}, zero training matches excludes every
+admissible vector in the box on the training sample. Zero holdout
+successes excludes a vector fitting the combined sample. With
+\code{complete=false}, match counts are lower bounds. A cancelled search returns no completed result. Appendix~\ref{app:reproduce} gives the stopping conditions.
+
+\subsection{Fourier coefficients and ordinary Hecke roots}\label{sec:modforms}
+
+For \(\operatorname{Im}\tau>0\), let \(q=e^{2\pi i\tau}\), \(P(x)=\prod_{n\ge1}(1-x^n)\), and
+\(\eta(\tau)=q^{1/24}P(q)\). For finitely many positive integers \(d\)
+and nonnegative exponents \(r_d\), the generator expands
+\begin{equation}
+ f(\tau)=\prod_d\eta(d\tau)^{r_d}
+        =q^s G(q),\qquad
+ s=\frac1{24}\sum_d d r_d,\qquad
+ G(q)=\prod_d P(q^d)^{r_d}.
+ \label{eq:eta-product}
+\end{equation}
+An inclusive bound \(B\) retains the coefficients of \(G\) through
+degree \(\lfloor B-s\rfloor\). The interface displays fractional
+exponents when \(s\) is nonintegral. For integral \(s\), the coefficient
+at a prime index \(p\le B\) is \([q^{p-s}]G(q)\), interpreted as zero
+if \(p<s\). A coefficient beyond \(B\) can be supplied separately.
+
+To generate \(G\), write \(r_d=3u_d+v_d\), \(0\le v_d<3\).
+The generator multiplies \(u_d\) copies of \(P(x)^3\) and \(v_d\) copies
+of \(P(x)\) at \(x=q^d\), using the sparse expansions
+\begin{align*}
+ P(x)&=1+\sum_{j\ge1}(-1)^j
+      \bigl(x^{j(3j-1)/2}+x^{j(3j+1)/2}\bigr),\\
+ P(x)^3&=\sum_{j\ge0}(-1)^j(2j+1)x^{j(j+1)/2}.
+\end{align*}
+These are Euler's pentagonal identity and Jacobi's identity for the cube
+of the Euler product \citep[\S\S20.2, 20.4, 27.14]{NISTDLMF}.
+Integer convolution discards degrees above the inclusive bound after
+each multiplication. Every factor has nonnegative degree, so no
+discarded coefficient can contribute to a retained one.
+
+The two identified forms are \(\eta(2\tau)^4\eta(4\tau)^4\) of level~8
+and weight~4, and Ramanujan's \(\Delta(\tau)=\eta(\tau)^{24}\) of
+level~1 and weight~12. Both have trivial character
+\citep{Kilbourn2006,LMFDBForms}. A custom product initially supplies a
+formal series. To request a Hecke root the user must identify a normalized
+eigenform and supply its level \(N\), integral weight \(w\ge2\), character
+and source. For an eta product the software checks that \(s=1\) and
+\(\sum_d r_d=2w\). The eigenform identification itself is a mathematical
+input. Version~2.4 accepts rational-integer coefficients and a trivial
+or quadratic character \(\varepsilon\).
+
+Write \(a_p(f)=[q^p]f\) for the Fourier coefficient, to distinguish it
+from the binomial summand \(a_k\) of Section~\ref{sec:contract}.
+At a good prime \(p\nmid N\), the Hecke polynomial is
+\begin{equation}
+ H_p(X)=X^2-a_p(f)X+\varepsilon(p)p^{w-1}.
+ \label{eq:hecke-polynomial}
+\end{equation}
+The denominator of the local Euler factor in the variable \(Y\) is \(Y^2H_p(Y^{-1})\) \citep[Ch.~5]{DiamondShurman2005}. If \(p\nmid a_p(f)\), reduction
+modulo \(p\) gives distinct roots \(0\) and \(a_p(f)\).
+Since \(H'_p(a_p(f))\equiv a_p(f)\not\equiv0\pmod p\), Hensel's lemma
+gives a unique unit root \(\alpha_p(f)\) lifting \(a_p(f)\bmod p\).
+Starting on this branch, Newton's update \(x\gets x-H_p(x)/H'_p(x)\)
+doubles the available precision. The engine checks both
+\(H_p(x)\equiv0\pmod{p^e}\) and \(x\equiv a_p(f)\pmod p\).
+The inspector reports level primes, nonordinary primes and missing
+coefficients separately.
+
+In a comparison, \code{ap} supplies the exact coefficient and
+\code{mfroot} supplies a residue with a recorded precision of up to
+eight digits. The Gaussian root \code{R} in Theorem~\ref{thm:quarterlift}
+uses the split-prime polynomial of Section~\ref{sec:quarter}.
+For the ordinary Hecke root, \eqref{eq:hecke-polynomial} gives
+\[
+  \alpha_p(f)-a_p(f)=-\frac{\varepsilon(p)p^{w-1}}{\alpha_p(f)}.
+\]
+At a good ordinary prime the right-hand side has valuation \(w-1\).
+Consequently the two values for \(\Delta(\tau)\) agree at every precision
+available in this release. For the level-8 form their first difference is the coefficient of \(p^3\).
+
+\section{Experimental protocol}\label{sec:software}
+
+A saved setup fixes the summand, inclusive cutoff, prime eligibility,
+precision and comparison. The same setup runs interactively or as a
+checkpointed, parallel prime sweep. Each output records the route,
+prime check and exact residues as decimal strings. The browser
+records timer granularity when available; the native service has its
+own timer boundary. Controlled timings below state their boundaries
+separately. The general evaluator gives a left-hand side independent
+of a proposed endpoint congruence. A second implementation of that
+same congruence checks an implementation, while a direct sum or
+unseeded factorial product also checks the mathematical shortcut.
+A v2.4 setup also records the fit basis, coefficient height, analysis
+threshold, displayed digit columns and, when attached, the modular
+form and its coefficient source. Replaying a generated-coefficient
+setup regenerates the coefficients from the saved product and bound.
+A supplied-coefficient setup stores its exact integers. The JSON
+result records the invariants used at each prime. The \LaTeX{}
+export records the tested expressions, common precision and
+provenance. With a connected browser, the Go service generates eta
+coefficients and runs the prime inspector. Interactive comparisons use
+JavaScript and the cached coefficient table. A row labelled native times
+the native sum kernel, excluding the comparison and its Euler-invariant
+calculations. Headless comparisons call the native generators and Hecke
+root routine.
+Appendix~\ref{app:reproduce} gives the reproduction commands.
+
+\section{Correctness checks}\label{sec:validation}
+
+The validation uses several levels of independence.
+For telescoping queries at small primes, the reference verifier
+sums the original weighted terms using exact integer binomial
+coefficients. The update of \(C(k)\) divides in \(\Z\) before
+modular reduction, including at indices that are multiples of
+\(p\). This checks the endpoint formulas, the inclusive cutoff,
+the weight and the reported terminal term together. For general
+hypergeometric examples, an independent evaluator uses exact
+rational terms on short prefixes and term-by-term modular
+arithmetic on the long regular Ramanujan prefix.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Coverage of reproducible checks. Counts refer to query instances or
+reported rows, as indicated.}\label{tab:checks}
+\begin{tabularx}{\linewidth}{@{}P{.40\linewidth}Y@{}}
+\toprule
+Check & Coverage\\
+\midrule
+Python endpoint reference vs.\ direct sums &
+ 1,484 complete pairs at maximal registered precision, using primes through
+ 251 for shallow cutoffs and through 47 for deep cutoffs.\\
+Reduction and Half outputs &
+ 6,170 lower-precision projections, 104 linear Half sum-only queries,
+ and 208 weighted Half mixed-precision queries.\\
+Large-prime regression suite &
+ 74 distinct exact pair queries, with both residues reconciled across
+ two runs. Each run has 205 method/query entries and 7,358 trials.\\
+Independent terminal products &
+ Four upper-fractional pairs at \(p=1{,}000{,}000{,}009\) checked at \(p^3\).
+ Both lower-quarter pairs at that prime and eight weighted Half results
+ at two billion-scale primes also checked.\\
+Frozen general-series and literature suite &
+ 1,392 evaluated native rows across 17 setups checked independently,
+ including both outputs, comparison residues and valuations.\\
+Native singular steps and comparison logic &
+ Exact rational checks through a temporarily zero residue, an exact
+ closed-form check at \(m=250{,}000{,}000\), and tests for journal resumption,
+ valuation selection, and holdout rejection.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At the largest deep cutoffs the regression tests compare implementations
+of the same formula. At small primes the checks use the original sums;
+the independent terminal-product controls compute the factorial quotient
+without a congruence seed.
+
+Three of the 17 literature setups concern the level-8 form.
+Replaying them with generated coefficients in v2.4 reproduced all 280
+earlier comparison rows, including both residues and the valuation.
+These replays use the same samples as the corresponding rows in
+Table~\ref{tab:checks}. A separate standard-library Python program
+multiplies the defining eta factors directly, sums the integer binomials
+with modular denominator inverses and lifts the root one digit at a
+time. It reconciles both releases with the records in
+Section~\ref{sec:kilbourn-example}. As a separate precision check, the
+standalone and native inspectors agreed for all \(93\times8=744\)
+ordinary-prime and precision pairs, with exponents \(1,\ldots,8\).
+The release tests also exercise nonordinary and level primes, missing
+coefficients and quadratic characters.
+
+For a singular-block test with an independent closed form, take
+\[
+\begin{gathered}
+ p=400{,}000{,}009,\quad m=250{,}000{,}000,\quad e=4,\\
+ \alpha=(1/2,1),\quad\beta=(-1/2),\quad z=2,\quad P(k)=1 .
+\end{gathered}
+\]
+The shifted factorials give \((1/2)_k/(-1/2)_k=1-2k\) for all
+\(k\ge0\), so
+\[
+     T=(1-2m)2^m,\qquad S=(6-4m)2^m-5 .
+\]
+The implemented recurrence sees a numerator singularity at
+\((p+1)/2\) and a denominator singularity at \((p+3)/2\).
+The native block result agrees with both formulas modulo \(p^4\).
+The whole query is a boundary test of the segmentation and the
+implemented cutoff. A second test retains a unit part through
+several zero residues before a later step makes the term a unit
+again.
+
+\section{Complexity and measured performance}\label{sec:performance}
+
+Tables~\ref{tab:bench}--\ref{tab:bits} give the endpoint and general-series
+measurements used to validate the original engines. Table~\ref{tab:etabench}
+measures the coefficient generators in release 2.4.0.
+
+\subsection{Arithmetic cost and bit length}
+
+Consider a named endpoint with fixed \(e,r,\ell,d\) and fixed
+offset \(b\). The exponents in the modular powers and Lucas
+doublings have \(O(\log p)\) bits. Binary powering and
+fixed-length recurrences therefore use \(O(\log p)\)
+modular multiplications, with a bounded number of modular inverses.
+The fractional paths add a bounded expected number of exponentiations
+and a Euclidean descent with \(O(\log p)\) integer divisions. The
+browser variant caps the candidate count and verifies every answer it
+returns (Section~\ref{sec:forms}).
+The arithmetic operation count is \(O(\log p)\) for these queries,
+conditional on the required invariants, such as \(E\) at the
+lower quarter at \(p^3\). A requested reference computation,
+input primality certification, prime enumeration, or Euler-residue
+preparation has its own cost.
+
+For the cost in bit operations, let \(L_p=\lceil\log_2 p\rceil\).
+The arithmetic uses operands of up to \(O(eL_p)\) bits. For a modular
+multiplication cost \(\mathcal M_{\mathrm{mod}}(eL_p)\), the
+powering cost is \(O(L_p\mathcal M_{\mathrm{mod}}(eL_p))\) in
+bit operations, with inversion and descent costs additional.
+A logarithmic count of modular operations therefore admits a
+superlinear dependence on the bit length.
+
+For fixed eta factors in \eqref{eq:eta-product}, each sparse multiplier
+has \(O(\sqrt B)\) nonzero entries through \(B\) and the coefficient
+vector has \(O(B)\) entries. The implemented generation therefore uses
+\(O(B^{3/2})\) integer arithmetic operations and \(O(B)\) coefficient
+slots. This cost is shared by all requested primes through \(B\).
+Using this method to obtain a previously unknown \(a_p(f)\) requires
+\(B\ge p\). Integer bit lengths also affect elapsed time. Given \(a_p(f)\) and
+\(\varepsilon(p)\), the ordinary branch requires at most three Newton
+updates from \(p\) through \(p^8\).
+
+For a regular hypergeometric interval of length \(L\) at fixed
+degree bound \(\delta\), the block algorithm works with roughly
+\(\delta s + L/s\) samples. With a polynomial multiplication
+cost \(\mathcal M_R(n)\), a conservative count for \(s>1\) is
+\[
+ O\left(\bigl(\mathcal M_R(n)+n\bigr)\log s+s\right),
+ \qquad n=1+\delta s+\lfloor L/s\rfloor ,
+\]
+plus a constant number of inversions per shift.
+When the prime permits \(s\asymp\sqrt{L/\delta}\)
+and polynomial multiplication is quasi-linear, this is a
+square-root-type bound up to logarithmic factors. In the tested
+Go~1.27.4 source, \code{math/big} uses schoolbook multiplication for
+short operands and Karatsuba when the shorter operand reaches 40
+machine words (\code{natmul.go}, reproduced in the supplement). For balanced large products this
+gives \(O(t^{\log_2 3})\) word operations for \(t\)-word inputs.
+Packing \(n\) coefficients uses \(O(n(e\log p+\log n))\) bits.
+The quasi-linear polynomial multiplication assumption therefore
+describes a possible arithmetic backend. The measured Go implementation
+uses the schoolbook/Karatsuba path. The work on a segmented prefix is the
+sum of the interval costs plus exact updates at its singular indices.
+Short, dense-singular, or grid-constrained cases can use linear
+recurrences. These cost statements concern one prime.
+Headless throughput also depends on the prime interval, precision,
+sieving, worker count, journal writes, and the prevalence of
+expensive routes.
+
+\subsection{Prepared endpoint kernels at a billion-scale prime}\label{sec:matched}
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Prepared kernels at \(p=1{,}000{,}000{,}007\). Each cell gives
+the median [interquartile width \(Q_3-Q_1\)] for 15 queries.
+The Harvey/NTL column is in milliseconds.}\label{tab:bench}
+\begin{tabular}{@{}llcrrr@{}}
+\toprule
+Summand & Cutoff & \(e\) & Python (\us) & C++/NTL (\us) & Harvey/NTL (ms)\\
+\midrule
+\(a_k\) & Half & 2 & 1.87 [0.06] & 0.241 [0.045] & 151.1 [1.3] \\
+\(a_k\) & Full & 2 & 7.09 [0.21] & 5.939 [0.161] & 243.8 [9.1] \\
+\(\rho_k\) & Full & 4 & 3.89 [0.08] & 1.032 [0.045] & 192.4 [1.7] \\
+\((1-2k)a_k\) & Full & 4 & 3.97 [0.12] & 1.021 [0.044] & 190.8 [3.0] \\
+\(W_5\rho_k^5\) & Full & 8 & 4.19 [0.20] & 1.212 [0.025] & 194.1 [3.7] \\
+\(W_5\rho_k^5\) & \(h+3\) & 8 & 4.52 [0.32] & 1.262 [0.035] & 152.5 [2.5] \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+
+The input is a validated prime, cutoff and the required integer powers
+of \(p\). Each timer starts before the modular arithmetic for the
+query and stops when both numeric residues are available. Parsing,
+primality tests, working-modulus construction, serialization and
+startup are outside all three timers. Preparing the NTL arithmetic
+context and any recurrence matrices is inside. The Python column uses
+a small prepared-input adapter to the endpoint formulas. The included
+standalone Python evaluator independently checks each returned pair.
+The first two Harvey/NTL rows multiply the affine recurrence for
+\(a_k\). The remaining rows use scalar interval products and the exact
+telescope, obtaining the terminal coefficient without a congruence
+seed. In particular, both fifth-power implementations need three
+unit digits and restore a factor \(p^5\).
+
+All six rows use the same sampling rule. The process ran on Linux,
+pinned to one logical CPU of an AMD EPYC 9V45. Each method supplies
+three measured single queries per batch in five batches. Each
+measured call immediately follows a warm-up call to the same
+kernel with the same input. That warm-up is excluded from the cell's statistics. Case order rotates between batches.
+The supplement retains all observations, the order rule for each
+driver, and the interpolation convention for quartiles. The tools
+were CPython 3.12.16 and GCC 14.2.0
+(\code{-O3 -march=native}), NTL 11.6 and GMP 6.3 controls using the
+Sage 10.8 Harvey interval-product kernel. Source, build settings and binary hashes accompany the measurements.
+
+The lower quarter provides an illustrative cost decomposition.
+At \(p=1{,}000{,}000{,}009\), a separate run computed
+\(E=367{,}881{,}665\bmod p\). The Python linear preparation took
+23.545 seconds in one run. The Harvey/NTL preparation using shifted
+products had median 221.833 ms over seven runs.
+The subsequent Python query with \(E\) supplied had median
+9.294 \us\ over 301 runs. The Euler preparation can be shared by
+both linear families. A separate \(p^8\) reference calculation
+of both lower-quarter pairs at this prime used a shared factorial
+product, with median 184.502 ms over seven trials.
+A different product decomposition agreed at full precision.
+This \(p^8\) calculation is evidence for one exact reference
+workload outside the \(p^3\) endpoint route.
+
+\subsection{Regular series in the released engines}\label{sec:regularbench}
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\caption{General series \(u_k=C(k)/8^k,\ P=1,\ p=2{,}124{,}679\).
+Times are median [interquartile width] in milliseconds for the exact
+pair. Dots mark cutoffs beyond the standalone browser limit.}\label{tab:regular}
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+\(m\)&\(e\)&Go block&Go termwise&Harvey/NTL&Browser JS\\
+\midrule
+1,000 & 2 & 0.16 [0.08] & 0.67 [0.14] & 0.10 [0.01] & 0.40 [0.10] \\
+ & 4 & 0.29 [0.10] & 1.10 [0.26] & 0.34 [0.02] & 0.40 [0.10] \\
+ & 6 & 0.31 [0.09] & 0.85 [0.21] & 0.39 [0.04] & 0.50 [0.00] \\
+8,000 & 2 & 0.38 [0.11] & 4.30 [0.34] & 0.31 [0.04] & 3.40 [0.20] \\
+ & 4 & 0.81 [0.21] & 6.49 [0.15] & 1.09 [0.04] & 3.70 [0.20] \\
+ & 6 & 1.08 [0.25] & 7.01 [0.33] & 1.25 [0.05] & 4.30 [0.15] \\
+65,536 & 2 & 1.24 [0.14] & 37.20 [0.85] & 0.81 [0.04] & \(\cdots\) \\
+ & 4 & 2.59 [0.07] & 54.79 [0.53] & 3.21 [0.15] & \(\cdots\) \\
+ & 6 & 3.68 [0.08] & 57.79 [0.70] & 3.74 [0.08] & \(\cdots\) \\
+262,144 & 2 & 2.66 [0.25] & 141.82 [1.46] & 1.62 [0.07] & \(\cdots\) \\
+ & 4 & 5.87 [0.12] & 218.85 [3.29] & 6.27 [0.17] & \(\cdots\) \\
+ & 6 & 9.12 [0.34] & 232.05 [1.25] & 7.47 [0.36] & \(\cdots\) \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:regular} holds the prime and rational summand fixed while
+varying the inclusive cutoff and precision. Each native method had one
+warm-up and seven measured evaluations per cell on the pinned CPU.
+The two Go paths use the released block and valuation-tracking
+routines, accessed through a test adapter, with Go~1.27.4 and
+\code{GOMAXPROCS=1}. Both start from parsed parameters, \(m\) and a
+prepared modulus, include modular weight and recurrence setup, and
+end with the numeric pair. Method order rotates by trial. The Harvey
+affine control has the same arithmetic boundary, including the NTL
+context and matrix setup. Every available method agreed on both outputs.
+
+The standalone HTML ran in headless Chromium on the same CPU. Its series call starts
+from parsed rational parameters and includes domain checks and modulus
+construction. It excludes rendering, primality, and loading the page.
+Five warm-up rounds precede 15 measured rounds, rotating case order.
+The observed positive browser clock increment was 0.1~ms. Equal
+quartiles can occur at that resolution.
+
+At \(m=262{,}144,\ e=4\), the Go block and termwise medians were
+5.87 and 218.85~ms. The Harvey/NTL control took 6.27~ms.
+At the same cutoff with \(e=2\) it took 1.62~ms to the Go block
+method's 2.66~ms. This crossover limits the interpretation of a
+single headline speed ratio. The affine Harvey control takes a
+matrix linear in \(k\). The Ramanujan recurrence has higher-degree
+entries and has its own termwise comparison below.
+
+\subsection{Isolated singularities and the Ramanujan evaluation}\label{sec:singbench}
+
+To measure the cost of splitting, use the same geometric series in
+two representations of the same degree. Take
+\(\alpha=(1,b),\ \beta=(b),\ z=2,\ P=1,\ e=4\) and
+\(m=\lfloor3(p-1)/4\rfloor\). For \(b=1\) every step is regular.
+For \(b=-1/2\) the matching linear factors both vanish modulo \(p\)
+at \(k=(p+3)/2\), where the released engine splits the product.
+In both representations
+\(T=2^m\) and \(S=2^{m+1}-1\), which were checked independently
+on every run. The two representations retain their common factors
+so that the engine actually visits the singular step.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Matched regular and one-split inputs. Median [interquartile
+width] in milliseconds for the released native evaluator, with seven
+measurements after one warm-up per cell. The ratio divides the two medians.}
+\label{tab:singtime}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(p\)&\(m\)&Regular&One split&Ratio\\
+\midrule
+10,007 & 7,504 & 0.41 [0.18] & 0.65 [0.22] & 1.60 \\
+100,003 & 75,001 & 3.99 [0.31] & 5.13 [0.21] & 1.29 \\
+1,000,003 & 750,001 & 15.68 [1.14] & 21.93 [0.77] & 1.40 \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:singtime} uses the timer in \code{evaluateSeries}. It
+includes cutoff and modulus construction, parameter-domain checks,
+recurrence preparation, products and conversion of both residues to
+decimal strings. HTTP, setup parsing and the test harness are outside
+the timer. The measured ratios, 1.29--1.60, include rebuilding grids
+on the two subintervals as well as the exact singular step. The
+two-distinct-root test at \(m=250{,}000{,}000\) in
+Section~\ref{sec:validation} took a median of 1.531~s over seven
+native evaluations against its independent closed form.
+
+For Ramanujan's sum in Section~\ref{sec:ramanujan-example}, the same
+public evaluator at \(e=6\) took 1.906~ms
+(\(Q_1,Q_3=1.739,1.947\)~ms) at \(p=16{,}843\), and 52.245~ms
+(\(51.899,53.128\)~ms) at \(p=2{,}124{,}679\).
+The larger input includes \(1{,}062{,}340\) summands.
+Under the matched arithmetic-only boundary, the Go block and termwise
+medians for that input were 52.003 and \(1{,}288.203\)~ms, a factor
+of 24.8. Both agree with the independent modular recurrence on the
+sum and the unweighted terminal term. The singular and Ramanujan
+experiments used the same Go version, pinned CPU and warm-up count
+as the regular-series comparison.
+
+\subsection{Endpoint queries at 30 and 256 bits}\label{sec:bitsbench}
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Prepared-prime endpoint calls. Each cell gives median
+[interquartile width] in microseconds. The two exponents apply to
+the sum and last term in order.}\label{tab:bits}
+\begin{tabular}{@{}llcrrrr@{}}
+\toprule
+&&&\multicolumn{2}{c}{30-bit prime}&\multicolumn{2}{c}{256-bit prime}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Summand&Cutoff&\((e_S,e_T)\)&Python&Browser JS&Python&Browser JS\\
+\midrule
+\(a_k\) & Half & (2, 2) & 3.8 [2.4] & 1.6 [0.4] & 165.4 [49.9] & 72.7 [3.5] \\
+\(a_k\) & Full & (2, 2) & 10.4 [7.4] & 4.3 [0.6] & 445.4 [153.0] & 192.6 [3.3] \\
+\(W_5\rho_k^5\) & Half & (8, 3) & 4.6 [2.9] & 3.1 [0.2] & 297.0 [73.2] & 133.6 [3.7] \\
+\(W_5\rho_k^5\) & Full & (8, 8) & 6.0 [3.7] & 4.7 [0.4] & 382.3 [94.5] & 141.0 [1.8] \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primes in Table~\ref{tab:bits} are \(1{,}000{,}000{,}007\) and
+\(2^{256}-2^{32}-977\), the field prime for secp256k1
+\citep[Section~2.4.1]{SEC2}. The Python column uses 20 warm-ups
+and 301 interleaved calls per case to the standalone reference,
+with a prevalidated prime. The JavaScript column uses the released
+\code{engine.evaluate} in the same Chromium configuration as
+Table~\ref{tab:regular}, with five warm-up batches and 15 measured
+batches of 256 calls each. A browser observation is elapsed batch
+time divided by 256. Batching resolves per-call averages below the
+browser clock increment. Both columns include working-modulus
+construction and exclude prime verification and serialization.
+Exact residue pairs agreed across implementations at both sizes.
+The supplement also gives browser measurements for the remaining
+billion-scale endpoints in Table~\ref{tab:bench}.
+Two bit lengths establish feasibility on these workloads.
+An empirical scaling exponent would require more prime sizes.
+
+\FloatBarrier
+\subsection{Generating bounded Fourier expansions in Workbench 2.4.0}\label{sec:etabench}
+
+Table~\ref{tab:etabench} measures a complete coefficient array for each
+of the two identified forms. The timer starts in Chromium before a
+generation request and stops when the browser holds all exact coefficients
+as signed decimal strings. The offline path includes integer-to-string
+conversion and the generator's cooperative pauses. The native path
+includes local HTTP transport, Go generation, serialization and JSON
+decoding. Both use fresh generation calls. Startup, rendering, prime
+selection, root lifting and the subsequent correctness checks are outside
+the timed interval.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Generation through \(q^B\), inclusive. Each cell gives the median
+and \([Q_1,Q_3]\) in milliseconds from nine measured calls after two warm-ups.
+A dash marks a bound beyond the standalone generator's limit.}
+\label{tab:etabench}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Product & \(B\) & Standalone HTML & Local native service\\
+\midrule
+Level 8 & 500 & \(0.2\;[0.2,1.1]\) & \(2.4\;[1.8,2.7]\)\\
+ & 10\,000 & \(10.1\;[9.2,14.0]\) & \(14.9\;[14.4,15.8]\)\\
+ & 40\,000 & --- & \(97.8\;[91.8,98.6]\)\\
+\addlinespace
+\(\Delta\) & 500 & \(0.8\;[0.8,0.8]\) & \(3.8\;[3.1,4.3]\)\\
+ & 10\,000 & \(186.1\;[182.5,201.7]\) & \(141.3\;[138.9,145.5]\)\\
+ & 40\,000 & --- & \(1\,076.4\;[1\,072.8,1\,091.1]\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two paths ran in alternating order at shared bounds on a virtualized
+Linux x86-64 host reporting an AMD EPYC 9V45 processor, with Chromium
+151.0.7922.34 and Go 1.27.4. Quartiles are the third and seventh ordered
+measurements. At \(B=10\,000\), the faster path depends on the product. The level-8 form uses four sparse multipliers supported on even exponents.
+For \(\Delta(\tau)\) the generator uses eight copies of the cubic Euler series. These figures
+measure the two ways of obtaining usable coefficients in the browser.
+
+For each form and bound, we independently checked the full vector after
+timing by taking the logarithmic derivative of \eqref{eq:eta-product}.
+With \(\sigma_1(j)=\sum_{a\mid j}a\), the identity is
+\[
+ qG'(q)=-G(q)\sum_d d\,r_d\sum_{j\ge1}\sigma_1(j)q^{dj}.
+\]
+It determines the coefficients successively from \(G(0)=1\) and checks the
+native arrays through \(B=40\,000\). The raw observations record the
+SHA-256 digest of each signed coefficient array and its leading shift.
+All repetitions, including both engines at shared bounds, gave the same
+digest for a given form and bound.
+
+\FloatBarrier
+\section{Case studies}\label{sec:cases}
+
+\subsection{Recovering the signed Euler correction at Half}\label{sec:sun-example}
+
+For \(p\ge5\), \citet[Theorem~1.2, Eq.~(1.6)]{Sun2011} proves
+\begin{equation}
+ A_h\equiv\chi+\leg{-2}\frac{p^2}{4}E\pmod{p^3},
+ \qquad E=E_{p-3}\bmod p.\label{eq:sun-signed}
+\end{equation}
+We computed \(A_h\) from the hypergeometric recurrence and fitted the
+digit \((A_h-\chi)/p^2\bmod p\) on primes \(5\le p\le257\).
+Write \(f_- = \leg{-2}E\) and \(f_+=\chi E\). With the largest
+30\% (rounded down) held out and coefficient height 4, the production
+fitter gave Table~\ref{tab:sunfit}. The training set comprises all
+eligible primes through 173. For the mixed sample the holdouts are
+179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251
+and 257. The restricted sample retains the seven of these that are
+1 modulo 4.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Completed relation searches for Sun's Half digit. The two counts
+are numbers of primitive rational vectors.}\label{tab:sunfit}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Prime classes & Basis & Train & Holdout & Fit training & Fit both\\
+\midrule
+\(1\bmod4\) & \(f_-, f_+\) & 18 & 7 & 8 & 8\\
+Both & \(f_-, f_+\) & 38 & 15 & 1 & 1\\
+Both & \(f_+\) alone & 38 & 15 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Workbench flags the two features as identical on the restricted training sample. On the mixed
+sample the only admissible vector is \((1,0,4)\), giving \(f_-/4\).
+The signed form agrees at all 53 primes. Using \(f_+/4\) gives
+25 of 25 agreements in class 1 and zero of 28 in class 3. At \(p=7\),
+for instance, \(A_h=197\bmod343\), \(\chi=1\), and the observed digit
+is 4. Thus a fit that passes every holdout in one class can still
+leave the sign unidentified.
+
+\subsection{Fourth digits at split Vandiver primes}\label{sec:quarter-example}
+
+A Vandiver prime satisfies \(p\mid E_{p-3}\). For \(p\equiv1\pmod4\),
+Theorem~\ref{thm:quarterlift} implies \(p\mid K_p\), and
+\begin{equation}
+ \frac{N_p-1}{p^3}\equiv\frac{K_p/p}{4}\pmod p.
+ \label{eq:vandiv}
+\end{equation}
+Thus extra vanishing to precision \(p^4\) is equivalent to
+\(p^2\mid K_p\). Divisibility of a single Euler number by \(p\) gives the
+previous digit. The choice of an integer representative for \(E/4\bmod p\)
+cannot fix the next one: changing that representative by \(ps\)
+changes the residual digit by \(-s\). The combination \(K_p\bmod p^2\)
+removes this ambiguity.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Normalized lower-quarter binomials and their Euler predictions.
+The last two columns are the unsigned coefficients of \(N_p-1\).
+The prime 13 is a control.}\label{tab:quarter}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(p\) & \(E_{p-3}\bmod p\) & \(K_p\bmod p^2\) &
+ \(N_p\bmod p^4\) & \([p^2]\) & \([p^3]\)\\
+\midrule
+13&10&36&1\,522&9&0\\
+149&0&17\,731&221\,632\,584&0&67\\
+241&0&17\,111&1\,091\,806\,639&0&78\\
+2\,946\,901&0&7\,028\,411\,929\,218&52\,966\,964\,832\,167\,402\,233\,213\,206&0&2\,069\,705\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three Vandiver primes in Table~\ref{tab:quarter} exhaust the
+split class below \(10^{11}\). \citet{Mestrovic2014} identifies these
+three, and \citet{BookerEtAl2022} report finding no further Vandiver
+primes below that bound beyond the eight previously known. The other
+five are 16\,467\,631, 17\,613\,227, 327\,784\,727, 426\,369\,739 and
+1\,062\,232\,319, each 3 modulo 4.\footnote{The list in Theorem~1.1 of
+arXiv:2101.11157v2 repeats the Wolstenholme prime 2\,124\,679 in the
+third Vandiver position. The value 2\,946\,901 is given by
+\citet{Mestrovic2014}. Direct calculation gives Euler residues
+0 and 2\,038\,955 at 2\,946\,901 and 2\,124\,679, respectively.}
+For a boundary check at \(p=5\), \(E_2=-1,\ E_6=-61\)
+give \(K_5=59\) and \(N_5\equiv526\pmod{625}\).
+
+The referee tested \eqref{eq:lift} at the 269 split primes through
+4\,000. We obtained each Euler residue modulo \(p^2\) from the finite
+power sums in the proof, and the binomial by a factorial quotient
+with an independent Hensel lift for \(R\), at all 609 split primes
+through 10\,000 and at 2\,946\,901. At the latter prime the two
+Euler residues modulo \(p^2\) are 6\,013\,690\,773\,383 and
+4\,998\,969\,617\,548, respectively. Their combination gives
+\(K_p/p\equiv2\,385\,018\pmod p\) and hence the observed fourth digit. The original companion's standalone
+and headless runs agreed at all 269 split primes through 4\,000.
+
+In the general Workbench the preset \emph{Vandiver primes: the two Euler
+lifts at the lower quarter} evaluates \(T=\rho_q\) with the hypergeometric
+recurrence and compares \(T/(\chi R)\) with the two-digit Euler expression.
+The v2.4 native replay returned the inclusive cutoffs \(37,60,736\,725\).
+At \(p=149\), for example, the coefficient of \(p^3\) in the left
+residue \(N_p\) is 67, while the coefficient of \(p^3\) in the
+left-minus-right discrepancy is zero. All three comparisons agree
+through \(p^4\).
+
+A separate route used by the referee is already available in the
+literature. For every \(p>5\), \citet[Corollary~3.8]{ZHSun2008} proves
+\[
+ H_{\lfloor p/4\rfloor}^{(2)}
+ \equiv4\epsilon K_p+\frac{14}{3}pB_{p-3}\pmod{p^2}.
+\]
+This identity also applies in the other prime class. It independently
+recovers the Euler combination on the right of \eqref{eq:lift};
+the binomial and its Gaussian normalization enter through the theorem
+in Section~\ref{sec:lift}.
+
+\subsection{Ramanujan's Half sum at the Wolstenholme primes}
+\label{sec:ramanujan-example}
+
+Set
+\[
+    S_R(p)=\sum_{k=0}^{h}(6k+1)\frac{C(k)^3}{256^k}.
+\]
+Mao and Sun proved a 2019 conjecture of Z.-W.~Sun in a September
+2021 preprint, subsequently published as
+\citet[Theorem~1.1, Eq.~(1.3)]{MaoSun2026}. For this sum they obtain
+\begin{equation}
+    S_R(p)\equiv \epsilon\left(p+\frac{7p^4}{24}B_{p-3}\right)
+                 \pmod{p^5}\qquad(p>3).              \label{eq:ramanujan}
+\end{equation}
+The Bernoulli convention is \(x/(e^x-1)=\sum_{j\ge0}B_jx^j/j!\).
+A Wolstenholme prime satisfies \(\mathcal W_p\equiv1\pmod{p^4}\),
+equivalently \(p\) divides the numerator of \(B_{p-3}\).
+The two known examples in \citet{BookerEtAl2022} are \(16{,}843\)
+and \(2{,}124{,}679\).
+Both have a vanishing correction in \eqref{eq:ramanujan}, so
+the first unsettled digit of \(S_R(p)-\epsilon p\) is the
+one at \(p^5\).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The sixth digit of \(S_R(p)-\epsilon p\).
+Each nonzero value establishes the displayed exact valuation.}
+\label{tab:ramanujan}
+\begin{tabular}{@{}rrrc@{}}
+\toprule
+\(p\) & Inclusive \(h\) &
+ \((S_R(p)-\epsilon p)/p^5\bmod p\) & \(\vp(S_R(p)-\epsilon p)\)\\
+\midrule
+\(16{,}843\) & \(8{,}421\) & \(7{,}531\) & 5\\
+\(2{,}124{,}679\) & \(1{,}062{,}339\) & \(1{,}927{,}025\) & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The compiled evaluator computes \(S_R\) at \(p^6\) using the
+regular recurrence in Section~\ref{sec:general}. All the
+recurrence denominators through Half are units.
+The larger cutoff exceeds the standalone limit \(m=10{,}000\).
+We independently check \(\mathcal W_p\) by a direct factorial
+product and \(S_R\) by a termwise modular recurrence.
+Both Wolstenholme binomials also satisfy \(\vp(\mathcal W_p-1)=4\).
+Table~\ref{tab:ramanujan} records the first digit left undetermined
+by \eqref{eq:ramanujan}. These are two exact measurements. The published
+theorem predicts agreement through \(p^5\); no general prediction for
+the displayed sixth digit is assumed here. A referee's exploratory
+LLL fit on 164 primes found two short vectors that failed on the
+full sample. Inspecting those two vectors does not exclude other
+relations.
+
+\Needspace{10\baselineskip}
+\subsection{Two fourth-digit tests for Kilbourn's form}\label{sec:kilbourn-example}
+
+Let \(f(\tau)=\eta(2\tau)^4\eta(4\tau)^4\) and define the full prefix
+\[
+ S_f(p)=\sum_{j=0}^{p-1}\rho_j^4
+       =\sum_{j=0}^{p-1}\binom{2j}{j}^{\!4}2^{-8j}.
+\]
+\citet[Theorem~1]{Kilbourn2006} proves \(S_f(p)\equiv a_p(f)\pmod{p^3}\)
+for every odd prime. He also observes on p.~337 that the congruence with
+\(a_p(f)\) can fail modulo \(p^4\). We ask which primes in a fixed sample
+give a fourth digit of agreement and how the answer changes if we use the
+ordinary root of \(X^2-a_p(f)X+p^3\).
+
+For an ordinary prime, the polynomial identity gives
+\(\alpha_p(f)=a_p(f)-p^3/\alpha_p(f)\). Substituting
+\(\alpha_p(f)\equiv a_p(f)\pmod p\) in the denominator yields
+\begin{equation}
+ \alpha_p(f)\equiv a_p(f)-p^3 a_p(f)^{-1}\pmod{p^4}.
+ \label{eq:kilbourn-root}
+\end{equation}
+Thus the two predictions agree through \(p^3\), and their fourth
+digits differ by a unit. Write
+\[
+ d_a(p)=\frac{S_f(p)-a_p(f)}{p^3}\bmod p,\qquad
+ d_\alpha(p)=\frac{S_f(p)-\alpha_p(f)}{p^3}\bmod p .
+\]
+Then \(d_\alpha(p)=d_a(p)+a_p(f)^{-1}\) in \(\Fp\). In particular,
+a fourth-digit agreement with one prediction excludes agreement with
+the other at that prime.
+
+Experiment 04 gave the predicted three digits at all 94 odd primes
+through 499. Of these, only \(p=11\) was nonordinary, with \(a_{11}(f)=-44\).
+Experiments 11 and 12 used the same 93 ordinary primes. The trace
+comparison gave \(d_a=0\) only at \(p=3\), and the root comparison gave
+\(d_\alpha=0\) only at \(p=197\). Table~\ref{tab:kilbourn} gives both
+agreements and a prime where both differences are visible. These are
+exact statements for the specified interval.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Selected rows for the level-8 form. The Fourier coefficient is
+a signed integer. The sum and unit root are the least nonnegative residues
+modulo \(p^4\). The last two columns give discrepancy digits in \(\Fp\).}
+\label{tab:kilbourn}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(p\)& \(a_p(f)\)& \(S_f(p)\bmod p^4\)& \(\alpha_p(f)\bmod p^4\)& \(d_a\)& \(d_\alpha\)\\
+\midrule
+3   & \(-4\) & 77              & 23              & 0 & 2\\
+5   & \(-2\) & 123             & 373             & 1 & 3\\
+197 & 1\,086 & 298\,170\,633   & 298\,170\,633   & 39& 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At \(p=5\) the sum \(123\) and the root \(373\) both reduce to
+\(-2\bmod 125\). In the prime inspector the polynomial is
+\(X^2+2X+125\), and the base-5 digits of its ordinary root modulo
+625, units first, are \(3,4,4,2\). This single row reproduces both
+right-hand sides and the common precision used in the test.
+\FloatBarrier
+
+\section{Scope, limitations and research targets}\label{sec:limits}
+
+The arithmetic logarithmic bound applies to Table~\ref{tab:routes}
+at fixed precision and with the required inputs. A user-defined
+polynomial weight or different denominator can require the general
+engine even at Half or Full. At a new cutoff one may have an exact
+telescope but still need an efficient terminal binomial. The large
+prime demonstration concerns a small set of explicit formulas.
+The Workbench's arbitrary-precision inputs and the native reference
+limits are separate capabilities.
+
+At deeper endpoints a further digit requires another digit of the
+unit factorial ratio in \eqref{eq:deep}. At Full the first such
+correction involves the Wolstenholme quotient and \(B_{p-3}\bmod p\)
+\citep[Lemma~2.1]{MaoSun2026}. At the lower quarter,
+Theorem~\ref{thm:quarterlift} identifies the information needed for
+the fourth digit. Efficiently obtaining \(K_p\bmod p^2\) at a
+single very large prime, or extending the formula by another digit,
+are distinct research questions. A many-prime search could use
+shared products and accumulating remainder trees
+\citep{CostaGerbiczHarvey2014,CostaKedlayaRoe2025}; its throughput
+would have to be measured for that workload.
+
+\section*{Software and data availability}
+The source supplement contains the standalone manuscript with embedded
+tables and bibliography and the Workbench~2.4.0 distribution, including
+the offline page, Windows executable, source and saved experiments.
+For the level-8 case study it supplies the signed coefficients,
+per-prime residues, comparison journals and an independent Python
+verifier. The coefficient-generation timings include the individual
+observations and a reproducible driver. The supplement also includes
+the earlier engines used for the endpoint and general-series timing
+tables, four NTL controls, the lift-study companion and the referee's
+independent verification programs. The root README identifies each
+version and file, and the manifest provides SHA-256 digests.
+A public archival DOI has yet to be assigned.
+
+\section*{Acknowledgment}
+The Opus referee report proposed the Euler combination in
+Theorem~\ref{thm:quarterlift} from a lattice fit and supplied seven
+verification programs. We distinguish that experimental observation,
+the published identities used above, and the finite-product proof.
+
+\appendix
+\section{Endpoint families and reference precision}\label{app:register}
+
+Table~\ref{tab:archive} gives maximal complete-pair precision
+for the standalone reference. The Half extensions with unequal
+precisions use ordered pairs \((e_S,e_T)\).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Endpoint workload register for the Python reference.
+Use the prime guards in Section~\ref{sec:contract}.}
+\label{tab:archive}
+\begin{tabularx}{\linewidth}{@{}P{.23\linewidth}Y P{.28\linewidth}@{}}
+\toprule
+Summand & Inclusive cutoff & Pair exponent \(e\)\\
+\midrule
+\(a_k\) & \(h-3,h,h+3,F-3,F\) & 2\\
+\(\rho_k,\ (1-2k)a_k\) & \(h,\ F\) & 3 at Half, 4 at Full\\
+Same linear families & \((p-1)/4\) & 3 with \(E\), 2 without\\
+Same linear families & \(3(p-1)/4,\ 2(p-1)/3\) & 3\\
+\(W_r(k)\rho_k^r\) & \(h,\ r=3,5,6,7\) & 3, or mixed \((r+3,3)\)\\
+\(W_3(k)\rho_k^3\) & \(F,F-3,h+3\) & 6\\
+Same cube & \(p^2-1\) & 9\\
+\(W_5(k)\rho_k^5\) & \(F,F-3,h+3,2p-1,2p-4,3p-1\) & 8\\
+Same fifth power & \(p^2-1,\ p^2-4,\ 2p^2-1\) & 13\\
+\(W_6(k)\rho_k^6\) & \(2(p-1)/3,\ 3(p-1)/4\) & 8\\
+\(W_r(k)\rho_k^r\) & \(F,\ r=6,7\) & 9 and 10, respectively\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Both the lower and upper quarter linear families were separately timed at \(p^2\).
+The extensions at \(p^3\) obey the Euler dependency and
+reflection rules in Sections~\ref{sec:quarter}--\ref{sec:reflection}.
+The reference defaults to \(p^2\) at the lower quarter in the
+absence of a supplied Euler residue. It can compute the
+residue when \(p^3\) is explicitly requested.
+At Half the linear families also support the sum modulo \(p^4\).
+The cube at \(p^2-1\) was timed separately at \(p^8\)
+and \(p^9\). The exact pairs agree by reduction. The additional
+control for cubes seeded by an anchor is a different benchmark
+from an unseeded factorial product.
+Other lower precisions in the tables are supported by exact
+projection unless a separate timing is recorded in the data.
+
+\section{Implementation limits and reproduction}\label{app:reproduce}
+
+The current distribution is Workbench~2.4.0. The endpoint and general-series
+tables in Sections~\ref{sec:matched}--\ref{sec:bitsbench} retain their
+original Python and C++ controls. Their Workbench measurements use
+native release 2.2.0 or standalone HTML update 2.2.1, as applicable. The older two-digit comparison records
+identify build \code{2.2.1-lift-study.1}. Version~2.3 incorporated those
+invariants into the general application. Their direct implementations in
+v2.4 accept \(5\le p\le10^7\). The eta timings in
+Section~\ref{sec:etabench} use v2.4.0.
+The interface, native series parser and comparison language share a tested precision
+ceiling of eight digits, covering the registered interactive experiments. The underlying integer types have arbitrary
+precision. The separate Python reference exposes the deeper cases of
+\eqref{eq:deep}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Operational limits in Workbench 2.4.0. These bounds specify accepted
+inputs. Running time depends on the route and workload.}\label{tab:limits}
+\begin{tabularx}{\linewidth}{@{}P{.38\linewidth}Y Y@{}}
+\toprule
+Route & Standalone HTML & Native back end\\
+\midrule
+General hypergeometric \eqref{eq:hyper} & \(m\le10{,}000\) &
+ \(p\le10^{12}\), \(m\le250{,}000{,}000\)\\
+General series with nonunit recurrence denominator &
+ Direct valuation tracking &
+ Up to 256 singular step indices at the main cutoff ceiling.
+ Denser cases use direct tracking for \(m\le100{,}000\).\\
+Rare Euler residues, both odd classes & \(5\le p\le10^7\) &
+ \(5\le p\le10^9\)\\
+Lower-quarter fourth digit, \(p\equiv1\pmod4\) & \(5\le p\le10^8\) &
+ \(5\le p\le10^9\)\\
+Wolstenholme binomial fourth digit & \(5\le p\le5\cdot10^6\) &
+ \(5\le p\le1.1\cdot10^9\)\\
+Unweighted Half fourth digit, both odd classes & \(5\le p\le5\cdot10^6\) &
+ \(5\le p\le5\cdot10^8\)\\
+Eta coefficients \([q^n]f\) through inclusive exponent \(B\) &
+ \(B\le10{,}000\) & \(B\le40{,}000\)\\
+Ordinary Hecke root from a supplied coefficient &
+ \(1\le e\le8\) & \(1\le e\le8\) in the inspector\\
+Lower-quarter \(p^3\) query with automatic Euler preparation &
+ Browser computation for \(p\le10^7\) &
+ Same browser preparation. A separately computed residue can be supplied.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For eta products the default is \(B=500\). Up to 12 input factors have
+\(1\le d\le10^6\) and \(\sum r_d\le48\). For the Hecke polynomial,
+\(2\le w\le10\,000\). The character is trivial or is given by the
+Kronecker symbol attached to a fundamental discriminant \(D\) with
+\(|D|\le10^6\), \(|D|\mid N\), and the appropriate parity. A supplied
+coefficient bypasses the expansion bound. The prime, level and
+ordinarity requirements still apply.
+
+The standalone rare-Euler screen and automatic seed use the
+\(10^7\) limit in Table~\ref{tab:limits}; the lower-quarter preset
+opts into \(10^8\). For the latter bound each coefficient update
+in \eqref{eq:eulerprod} lies below \(2^{53}\), and the approximation
+to the quotient is corrected before returning the residue. The
+quarter-binomial restriction is \(p\equiv1\pmod4\); the rare-Euler
+search accepts both odd classes. General series permit at most eight
+parameters per list and eight weight coefficients. Small-index
+\code{E(n)} and \code{B(n)} accept indices through 512, with
+\(n+1<p\) for Bernoulli numbers. The harmonic call has
+\(0\le n<p,\ n\le25{,}000,\ 1\le s\le32\).
+
+The browser and Python reference use fixed-base Miller--Rabin
+for \(p<2^{64}\) with the seven bases
+\(2,325,9375,28178,450775,9780504,1795265022\)
+\citep{SinclairBases}. For larger explicit primes a caller must
+confirm external primality verification. The native Hecke inspector also
+requires this confirmation for such primes. Within the bounded native sweep domain,
+the Workbench checks primality using Go's
+\code{ProbablyPrime(0)}, which is documented to be exact below
+\(2^{64}\), or by segmented sieving for headless intervals
+\citep{GoMathBig}. Primality expectations and query-specific prime
+classes are checked separately.
+
+
+The browser tests at most 256 candidates and signals exhaustion.
+For independent uniform draws the exact exhaustion probabilities are
+\[
+  \left(\frac{p-3}{2(p-2)}\right)^{256}\quad(D=1),\qquad
+  \left(\frac{p+1}{2p}\right)^{256}\quad(D=3).
+\]
+In the first case sampling is uniform on \(\{2,\ldots,p-1\}\), which
+contains all \((p-1)/2\) nonsquares. In the second, the character sum
+and its two zeros give \((p-1)/2\) successful values among \(p\).
+Both probabilities tend to \(2^{-256}\) as \(p\) grows.
+The cap concerns candidates. Generating one uniform candidate can take
+several random draws by rejection sampling.
+
+The search tests its budgets on entry to a recursion node. It stops
+when the visit count exceeds 100,000 or the accumulated denominator
+and grouped-equation checks exceed 2,000,000. The latter is a
+checkpoint threshold, so a candidate already under examination can
+take the count past it. The result exports \code{searchNodes},
+\code{latticePrimes}, \code{complete}, the total training and
+holdout-success counts, and at most 12 validated examples and four
+training-only examples. The check counter is internal.
+
+The interactive browser admits 250\,000 integers per interval,
+500\,000 integers scanned per setup and 25\,000 prime entries.
+Opening the HTML file directly uses that browser engine. The tab
+served by the executable can dispatch native jobs. The headless
+journal binds the saved setup to its hash and resumes after the last
+committed interval. The browser version and measurement boundaries for each timing series
+are recorded with the corresponding data.
+
+On Windows, start the executable in \code{software/workbench-2.4.0}
+beside its HTML page. The \emph{Experiments} tab includes the Vandiver
+preset and the three Kilbourn comparisons. In \emph{Modular forms},
+select the level-8 preset to inspect individual coefficients and roots.
+The headless executable accepts the same saved JSON via \code{-run}.
+The supplement README gives the setup filenames and commands for
+Windows, Linux and macOS.
+
+The primary mathematical checks run with Python 3.10 or later.
+\begin{verbatim}
+python reproduction/verify_quarter_lift.py
+python reproduction/verify_case_studies.py
+python reproduction/endpoint/verify.py
+python reproduction/workbench-2.4/verify.py
+\end{verbatim}
+The root README lists the commands for the seven referee scripts,
+the mixed-class fit, the lifted-invariant tests, the NTL controls and
+the large Ramanujan job on Windows, Linux or macOS. Exact outputs
+and the checksums of the supplied files accompany the scripts.
+
+
+% BEGIN EMBEDDED BIBLIOGRAPHY
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Al-Shaghay and Dilcher(2016)]{AlShaghayDilcher2016}
+Abdullah Al-Shaghay and Karl Dilcher.
+\newblock Analogues of the binomial coefficient theorems of {Gauss} and
+  {Jacobi}.
+\newblock \emph{International Journal of Number Theory}, 12\penalty0
+  (8):\penalty0 2125--2145, 2016.
+\newblock \doi{10.1142/S179304211650127X}.
+
+\bibitem[Booker et~al.(2022)Booker, Hathi, Mossinghoff, and
+  Trudgian]{BookerEtAl2022}
+Andrew~R. Booker, Shehzad Hathi, Michael~J. Mossinghoff, and Timothy~S.
+  Trudgian.
+\newblock Wolstenholme and vandiver primes.
+\newblock \emph{The Ramanujan Journal}, 58\penalty0 (3):\penalty0 913--941,
+  2022.
+\newblock \doi{10.1007/s11139-021-00438-3}.
+
+\bibitem[Bostan et~al.(2007)Bostan, Gaudry, and Schost]{BostanGaudrySchost2007}
+Alin Bostan, Pierrick Gaudry, and {\'E}ric Schost.
+\newblock Linear recurrences with polynomial coefficients and application to
+  integer factorization and {Cartier--Manin} operator.
+\newblock \emph{SIAM Journal on Computing}, 36\penalty0 (6):\penalty0
+  1777--1806, 2007.
+\newblock \doi{10.1137/S0097539704443793}.
+
+\bibitem[{Certicom Research}(2010)]{SEC2}
+{Certicom Research}.
+\newblock Standards for efficient cryptography 2 ({SEC 2}). recommended
+  elliptic curve domain parameters.
+\newblock Version 2.0, 2010.
+\newblock URL \url{https://www.secg.org/sec2-v2.pdf}.
+
+\bibitem[Chowla et~al.(1986)Chowla, Dwork, and Evans]{ChowlaDworkEvans1986}
+Sarvadaman Chowla, Bernard Dwork, and Ronald~J. Evans.
+\newblock On the mod {$p^2$} determination of {$\binom{(p-1)/2}{(p-1)/4}$}.
+\newblock \emph{Journal of Number Theory}, 24\penalty0 (2):\penalty0 188--196,
+  1986.
+\newblock \doi{10.1016/0022-314X(86)90102-2}.
+
+\bibitem[Cohen(1993)]{Cohen1993}
+Henri Cohen.
+\newblock \emph{A Course in Computational Algebraic Number Theory}, volume 138
+  of \emph{Graduate Texts in Mathematics}.
+\newblock Springer, 1993.
+\newblock \doi{10.1007/978-3-662-02945-9}.
+
+\bibitem[Cosgrave and Dilcher(2010)]{CosgraveDilcher2010}
+John~B. Cosgrave and Karl Dilcher.
+\newblock Mod {$p^3$} analogues of theorems of {Gauss} and {Jacobi} on binomial
+  coefficients.
+\newblock \emph{Acta Arithmetica}, 142\penalty0 (2):\penalty0 103--118, 2010.
+\newblock \doi{10.4064/aa142-2-1}.
+
+\bibitem[Costa et~al.(2014)Costa, Gerbicz, and Harvey]{CostaGerbiczHarvey2014}
+Edgar Costa, Robert Gerbicz, and David Harvey.
+\newblock A search for {Wilson} primes.
+\newblock \emph{Mathematics of Computation}, 83\penalty0 (290):\penalty0
+  3071--3091, 2014.
+\newblock \doi{10.1090/S0025-5718-2014-02800-7}.
+
+\bibitem[Costa et~al.(2020)Costa, Kedlaya, and Roe]{CostaKedlayaRoe2020}
+Edgar Costa, Kiran~S. Kedlaya, and David Roe.
+\newblock Hypergeometric {$L$}-functions in average polynomial time.
+\newblock \emph{The Open Book Series}, 4\penalty0 (1):\penalty0 143--159, 2020.
+\newblock \doi{10.2140/obs.2020.4.143}.
+
+\bibitem[Costa et~al.(2025)Costa, Kedlaya, and Roe]{CostaKedlayaRoe2025}
+Edgar Costa, Kiran~S. Kedlaya, and David Roe.
+\newblock Hypergeometric {$L$}-functions in average polynomial time, {II}.
+\newblock \emph{Research in Number Theory}, 11:\penalty0 article 32, 2025.
+\newblock \doi{10.1007/s40993-024-00593-8}.
+
+\bibitem[Diamond and Shurman(2005)]{DiamondShurman2005}
+Fred Diamond and Jerry Shurman.
+\newblock \emph{A First Course in Modular Forms}, volume 228 of \emph{Graduate
+  Texts in Mathematics}.
+\newblock Springer, New York, 2005.
+\newblock \doi{10.1007/978-0-387-27226-9}.
+
+\bibitem[Fincke and Pohst(1985)]{FinckePohst1985}
+Ulrich Fincke and Michael Pohst.
+\newblock Improved methods for calculating vectors of short length in a
+  lattice, including a complexity analysis.
+\newblock \emph{Mathematics of Computation}, 44\penalty0 (170):\penalty0
+  463--471, 1985.
+\newblock \doi{10.1090/S0025-5718-1985-0777278-8}.
+
+\bibitem[Harvey(2007)]{Harvey2007}
+David Harvey.
+\newblock Kedlaya's algorithm in larger characteristic.
+\newblock \emph{International Mathematics Research Notices}, page rnm095, 2007.
+\newblock \doi{10.1093/imrn/rnm095}.
+
+\bibitem[Harvey(2009)]{Harvey2009}
+David Harvey.
+\newblock Faster polynomial multiplication via multipoint {Kronecker}
+  substitution.
+\newblock \emph{Journal of Symbolic Computation}, 44\penalty0 (10):\penalty0
+  1502--1510, 2009.
+\newblock \doi{10.1016/j.jsc.2009.05.004}.
+
+\bibitem[Harvey(2014)]{Harvey2014}
+David Harvey.
+\newblock Counting points on hyperelliptic curves in average polynomial time.
+\newblock \emph{Annals of Mathematics}, 179\penalty0 (2):\penalty0 783--803,
+  2014.
+\newblock \doi{10.4007/annals.2014.179.2.7}.
+
+\bibitem[Kilbourn(2006)]{Kilbourn2006}
+Timothy Kilbourn.
+\newblock An extension of the {Ap{\'e}ry} number supercongruence.
+\newblock \emph{Acta Arithmetica}, 123\penalty0 (4):\penalty0 335--348, 2006.
+\newblock \doi{10.4064/aa123-4-3}.
+
+\bibitem[Lehmer(1938)]{Lehmer1938}
+Emma Lehmer.
+\newblock On congruences involving {Bernoulli} numbers and the quotients of
+  {Fermat} and {Wilson}.
+\newblock \emph{Annals of Mathematics}, 39\penalty0 (2):\penalty0 350--360,
+  1938.
+\newblock \doi{10.2307/1968791}.
+
+\bibitem[Lenstra et~al.(1982)Lenstra, Lenstra, and
+  Lov{\'a}sz]{LenstraLenstraLovasz1982}
+Arjen~K. Lenstra, Hendrik~W. Lenstra, Jr., and L{\'a}szl{\'o} Lov{\'a}sz.
+\newblock Factoring polynomials with rational coefficients.
+\newblock \emph{Mathematische Annalen}, 261\penalty0 (4):\penalty0 515--534,
+  1982.
+\newblock \doi{10.1007/BF01457454}.
+
+\bibitem[Mao and Sun(2026)]{MaoSun2026}
+Guo-Shuai Mao and Zhi-Wei Sun.
+\newblock Proof of a conjectural supercongruence modulo {$p^5$}.
+\newblock \emph{Bulletin Math{\'e}matique de la Soci{\'e}t{\'e} des Sciences
+  Math{\'e}matiques de Roumanie}, 69 (117)\penalty0 (4):\penalty0 355--371,
+  2026.
+\newblock URL \url{https://bulletin.ssmr.ro/volumes/69-4/index.html}.
+\newblock Preprint first posted September 2021,
+  \href{https://arxiv.org/abs/2109.09877}{arXiv:2109.09877}.
+
+\bibitem[Me{\v{s}}trovi{\'c}(2012)]{Mestrovic2012}
+Romeo Me{\v{s}}trovi{\'c}.
+\newblock A note on the congruence {$\binom{np^k}{mp^k}\equiv\binom n
+  m\pmod{p^r}$}.
+\newblock \emph{Czechoslovak Mathematical Journal}, 62\penalty0 (1):\penalty0
+  59--65, 2012.
+\newblock \doi{10.1007/s10587-012-0016-7}.
+
+\bibitem[Me{\v{s}}trovi{\'c}(2014)]{Mestrovic2014}
+Romeo Me{\v{s}}trovi{\'c}.
+\newblock A search for primes {$p$} such that the {Euler} number {$E_{p-3}$} is
+  divisible by {$p$}.
+\newblock \emph{Mathematics of Computation}, 83\penalty0 (290):\penalty0
+  2967--2976, 2014.
+\newblock \doi{10.1090/S0025-5718-2014-02814-7}.
+
+\bibitem[Morita(1975)]{Morita1975}
+Yasuo Morita.
+\newblock A {$p$}-adic analogue of the {$\Gamma$}-function.
+\newblock \emph{Journal of the Faculty of Science, University of Tokyo, Section
+  IA, Mathematics}, 22\penalty0 (2):\penalty0 255--266, 1975.
+
+\bibitem[Morley(1895)]{Morley1895}
+Frank Morley.
+\newblock Note on the congruence {$2^{4n}\equiv(-1)^n(2n)!/(n!)^2$}, where
+  {$2n+1$} is a prime.
+\newblock \emph{Annals of Mathematics}, 9:\penalty0 168--170, 1895.
+\newblock \doi{10.2307/1967516}.
+
+\bibitem[{National Institute of Standards and Technology}(n.d.)]{NISTDLMF}
+{National Institute of Standards and Technology}.
+\newblock {Digital Library of Mathematical Functions}, n.d.
+\newblock Sections \href{https://dlmf.nist.gov/20.2}{20.2},
+  \href{https://dlmf.nist.gov/20.4}{20.4}, and
+  \href{https://dlmf.nist.gov/27.14}{27.14}. Accessed 2 December 2026.
+
+\bibitem[Sinclair(2011)]{SinclairBases}
+Jim Sinclair.
+\newblock Seven strong probable-prime bases for unsigned 64-bit inputs.
+\newblock Miller--Rabin SPRP bases records, 2011.
+\newblock URL \url{https://miller-rabin.appspot.com/}.
+
+\bibitem[Sun(2008)]{ZHSun2008}
+Zhi-Hong Sun.
+\newblock Congruences involving {Bernoulli} and {Euler} numbers.
+\newblock \emph{Journal of Number Theory}, 128\penalty0 (2):\penalty0 280--312,
+  2008.
+\newblock \doi{10.1016/j.jnt.2007.03.003}.
+
+\bibitem[Sun(2010)]{Sun2010}
+Zhi-Wei Sun.
+\newblock Binomial coefficients, {Catalan} numbers and {Lucas} quotients.
+\newblock \emph{Science China Mathematics}, 53\penalty0 (9):\penalty0
+  2473--2488, 2010.
+\newblock \doi{10.1007/s11425-010-3151-3}.
+
+\bibitem[Sun(2011)]{Sun2011}
+Zhi-Wei Sun.
+\newblock Super congruences and {Euler} numbers.
+\newblock \emph{Science China Mathematics}, 54\penalty0 (12):\penalty0
+  2509--2535, 2011.
+\newblock \doi{10.1007/s11425-011-4302-x}.
+
+\bibitem[Sun(2012)]{SunBauer2012}
+Zhi-Wei Sun.
+\newblock A refinement of a congruence result by {van Hamme} and {Mortenson}.
+\newblock \emph{Illinois Journal of Mathematics}, 56\penalty0 (3):\penalty0
+  967--979, 2012.
+\newblock \doi{10.1215/ijm/1391178558}.
+
+\bibitem[{The Go Authors}(n.d.)]{GoMathBig}
+{The Go Authors}.
+\newblock {Go} standard library documentation for \texttt{math/big}, n.d.
+\newblock URL \url{https://pkg.go.dev/math/big#Int.ProbablyPrime}.
+
+\bibitem[{The LMFDB Collaboration}(n.d.)]{LMFDBForms}
+{The LMFDB Collaboration}.
+\newblock Classical modular forms, newform orbits {8.4.a.a} and {1.12.a.a},
+  n.d.
+\newblock
+  \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/8/4/a/a/}{Level 8,
+  weight 4} and
+  \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/1/12/a/a/}{level 1,
+  weight 12}. Accessed 2 December 2026.
+
+\bibitem[{The PARI Group}(n.d.)]{PARIHGM}
+{The PARI Group}.
+\newblock \emph{{PARI/GP} reference documentation: Hypergeometric motives}.
+\newblock Universit\'e de Bordeaux, n.d.
+\newblock URL
+  \url{https://pari.math.u-bordeaux.fr/dochtml/ref-stable/Hypergeometric_Motives.html}.
+
+\bibitem[Wolstenholme(1862)]{Wolstenholme1862}
+Joseph Wolstenholme.
+\newblock On certain properties of prime numbers.
+\newblock \emph{The Quarterly Journal of Pure and Applied Mathematics},
+  5:\penalty0 35--39, 1862.
+
+\bibitem[Yeung(1989)]{Yeung1989}
+Kit~Ming Yeung.
+\newblock On congruences for binomial coefficients.
+\newblock \emph{Journal of Number Theory}, 33\penalty0 (1):\penalty0 1--17,
+  1989.
+\newblock \doi{10.1016/0022-314X(89)90056-5}.
+
+\end{thebibliography}
+% END EMBEDDED BIBLIOGRAPHY
+\end{document}
+

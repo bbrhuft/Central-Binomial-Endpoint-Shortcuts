@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Does the Gaussian unit root predict digit 4?",
+    "detail": "Exploratory · Compare the same split-prime cubic sum as experiment 02 with R² modulo p⁴. Here R is the unit root of X²−2a·X+p.",
+    "primes": "5..521",
+    "filter": "4",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 4,
+      "series": {
+        "alpha": "1/2,1/2,1/2",
+        "beta": "1,1",
+        "z": "1",
+        "cutoff": "1/1",
+        "weight": "1"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "R^2",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true
+  },
+  "experiment": {
+    "classification": "exploratory",
+    "literature": "Baseline modulo p³: Long & Ramakrishna (2016), Theorem 3, and Beukers, Theorem 1.18. The fourth-digit test is an experiment.",
+    "sources": [
+      "https://arxiv.org/abs/1403.5232",
+      "https://doi.org/10.3934/math.2022153",
+      "https://doi.org/10.2140/ant.2026.20.1727"
+    ]
+  }
+}

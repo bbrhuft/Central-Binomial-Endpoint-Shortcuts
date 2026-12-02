@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Next digit against the Hecke unit root",
+    "detail": "Exploratory · Compare the sum with the ordinary root of X²−aₚX+p³ modulo p⁴ on the same primes as experiment 11. Inspect the coefficients and root on the Modular forms tab.",
+    "primes": "3, 5, 7, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499",
+    "filter": "",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 4,
+      "series": {
+        "alpha": "1/2,1/2,1/2,1/2",
+        "beta": "1,1,1",
+        "z": "1",
+        "cutoff": "1/1",
+        "weight": "1"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "mfroot",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true,
+    "modularForm": {
+      "kind": "kilbourn",
+      "mode": "eta",
+      "bound": 500,
+      "prime": "5",
+      "exponent": 4
+    }
+  },
+  "experiment": {
+    "classification": "exploratory",
+    "literature": "Baseline theorem: Kilbourn (2006), Theorem 1. The unit-root test above p³ is an experiment.",
+    "sources": [
+      "https://doi.org/10.4064/aa123-4-3",
+      "https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/8/4/a/a/"
+    ]
+  }
+}

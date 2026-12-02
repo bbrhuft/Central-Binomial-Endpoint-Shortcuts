@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Extra vanishing in the Bauer Full-minus-Half tail",
+    "detail": "Exploratory · Compare the two truncations at p⁸. Sun proves the tail vanishes modulo p⁴. Use Analysis to find primes with valuation at least 5.",
+    "primes": "5..997",
+    "filter": "",
+    "assume": false,
+    "type": "query",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 8,
+      "series": {
+        "alpha": "1/2,1/2,1/2",
+        "beta": "1,1",
+        "z": "-1",
+        "cutoff": "1/1",
+        "weight": "1,4"
+      }
+    },
+    "b": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 8,
+      "series": {
+        "alpha": "1/2,1/2,1/2",
+        "beta": "1,1",
+        "z": "-1",
+        "cutoff": "1/2",
+        "weight": "1,4"
+      }
+    },
+    "left": "S",
+    "right": "S2",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true,
+    "analysis": {
+      "basis": [
+        "1"
+      ],
+      "height": 4,
+      "power": 4,
+      "columns": [
+        "mA",
+        "mB",
+        "valuation"
+      ],
+      "threshold": 5
+    }
+  },
+  "experiment": {
+    "classification": "exploratory",
+    "literature": "Z.-W. Sun (2012), Theorem 1.1, proves agreement modulo p⁴. The sweep measures higher valuations.",
+    "sources": [
+      "https://doi.org/10.1215/ijm/1391178558"
+    ]
+  }
+}

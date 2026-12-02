@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Catalan cubes at a singular endpoint",
+    "detail": "Theorem check · The last recurrence denominator contains p, and the final term is a unit. Subtract it to recover the Half prediction from the proof of Z.-H. Sun (2022), Theorem 4.2.",
+    "primes": "5..521",
+    "filter": "4",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 3,
+      "series": {
+        "alpha": "1/2,1/2,1/2,1",
+        "beta": "2,2,2",
+        "z": "1",
+        "cutoff": "1/1",
+        "weight": "1"
+      }
+    },
+    "b": null,
+    "left": "S-T",
+    "right": "8+6*p^2/a^2",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true
+  },
+  "experiment": {
+    "classification": "proved",
+    "literature": "Z.-H. Sun (2022), proof of Theorem 4.2, split-prime Half formula. The other upper-half terms vanish modulo p³.",
+    "sources": [
+      "https://doi.org/10.3934/math.2022153"
+    ]
+  }
+}

@@ -1,0 +1,384 @@
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_block","ns":200177,"p":2124679,"path":"BGS block product","sum":"4040079941959","trial":0}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_termwise","ns":634372,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"4040079941959","trial":0}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_termwise","ns":675253,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"4040079941959","trial":1}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_block","ns":162711,"p":2124679,"path":"BGS block product","sum":"4040079941959","trial":1}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_block","ns":132306,"p":2124679,"path":"BGS block product","sum":"4040079941959","trial":2}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_termwise","ns":671457,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"4040079941959","trial":2}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_termwise","ns":724446,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"4040079941959","trial":3}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_block","ns":385943,"p":2124679,"path":"BGS block product","sum":"4040079941959","trial":3}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_block","ns":280626,"p":2124679,"path":"BGS block product","sum":"4040079941959","trial":4}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_termwise","ns":712117,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"4040079941959","trial":4}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_termwise","ns":497028,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"4040079941959","trial":5}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_block","ns":151415,"p":2124679,"path":"BGS block product","sum":"4040079941959","trial":5}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_block","ns":118466,"p":2124679,"path":"BGS block product","sum":"4040079941959","trial":6}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_termwise","ns":413864,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"4040079941959","trial":6}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_termwise","ns":603627,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"4040079941959","trial":7}
+{"e":2,"family":"eighth","last":"359914377952","m":1000,"method":"go_block","ns":160909,"p":2124679,"path":"BGS block product","sum":"4040079941959","trial":7}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_block","ns":330411,"p":2124679,"path":"BGS block product","sum":"8741397737643393062504467","trial":0}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_termwise","ns":928549,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"8741397737643393062504467","trial":0}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_termwise","ns":1313250,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"8741397737643393062504467","trial":1}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_block","ns":303521,"p":2124679,"path":"BGS block product","sum":"8741397737643393062504467","trial":1}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_block","ns":435196,"p":2124679,"path":"BGS block product","sum":"8741397737643393062504467","trial":2}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_termwise","ns":1107194,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"8741397737643393062504467","trial":2}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_termwise","ns":718087,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"8741397737643393062504467","trial":3}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_block","ns":196122,"p":2124679,"path":"BGS block product","sum":"8741397737643393062504467","trial":3}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_block","ns":180077,"p":2124679,"path":"BGS block product","sum":"8741397737643393062504467","trial":4}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_termwise","ns":1352809,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"8741397737643393062504467","trial":4}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_termwise","ns":1096017,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"8741397737643393062504467","trial":5}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_block","ns":296160,"p":2124679,"path":"BGS block product","sum":"8741397737643393062504467","trial":5}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_block","ns":195981,"p":2124679,"path":"BGS block product","sum":"8741397737643393062504467","trial":6}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_termwise","ns":857283,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"8741397737643393062504467","trial":6}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_termwise","ns":1044681,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"8741397737643393062504467","trial":7}
+{"e":4,"family":"eighth","last":"5714225852602531400630935","m":1000,"method":"go_block","ns":289359,"p":2124679,"path":"BGS block product","sum":"8741397737643393062504467","trial":7}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_block","ns":247497,"p":2124679,"path":"BGS block product","sum":"59374574539017551393933222151786999401","trial":0}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_termwise","ns":699599,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"59374574539017551393933222151786999401","trial":0}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_termwise","ns":1187423,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"59374574539017551393933222151786999401","trial":1}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_block","ns":266245,"p":2124679,"path":"BGS block product","sum":"59374574539017551393933222151786999401","trial":1}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_block","ns":251243,"p":2124679,"path":"BGS block product","sum":"59374574539017551393933222151786999401","trial":2}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_termwise","ns":740780,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"59374574539017551393933222151786999401","trial":2}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_termwise","ns":1006644,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"59374574539017551393933222151786999401","trial":3}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_block","ns":380936,"p":2124679,"path":"BGS block product","sum":"59374574539017551393933222151786999401","trial":3}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_block","ns":284172,"p":2124679,"path":"BGS block product","sum":"59374574539017551393933222151786999401","trial":4}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_termwise","ns":730995,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"59374574539017551393933222151786999401","trial":4}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_termwise","ns":848239,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"59374574539017551393933222151786999401","trial":5}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_block","ns":437961,"p":2124679,"path":"BGS block product","sum":"59374574539017551393933222151786999401","trial":5}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_block","ns":340195,"p":2124679,"path":"BGS block product","sum":"59374574539017551393933222151786999401","trial":6}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_termwise","ns":878344,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"59374574539017551393933222151786999401","trial":6}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_termwise","ns":720109,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"59374574539017551393933222151786999401","trial":7}
+{"e":6,"family":"eighth","last":"82127858569282381068215651361224240416","m":1000,"method":"go_block","ns":312343,"p":2124679,"path":"BGS block product","sum":"59374574539017551393933222151786999401","trial":7}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_block","ns":568194,"p":2124679,"path":"BGS block product","sum":"3653758047042","trial":0}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_termwise","ns":4156832,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3653758047042","trial":0}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_termwise","ns":4296950,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3653758047042","trial":1}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_block","ns":460854,"p":2124679,"path":"BGS block product","sum":"3653758047042","trial":1}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_block","ns":342218,"p":2124679,"path":"BGS block product","sum":"3653758047042","trial":2}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_termwise","ns":4254116,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3653758047042","trial":2}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_termwise","ns":4512921,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3653758047042","trial":3}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_block","ns":283451,"p":2124679,"path":"BGS block product","sum":"3653758047042","trial":3}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_block","ns":377390,"p":2124679,"path":"BGS block product","sum":"3653758047042","trial":4}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_termwise","ns":4569766,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3653758047042","trial":4}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_termwise","ns":4099937,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3653758047042","trial":5}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_block","ns":503528,"p":2124679,"path":"BGS block product","sum":"3653758047042","trial":5}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_block","ns":436027,"p":2124679,"path":"BGS block product","sum":"3653758047042","trial":6}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_termwise","ns":4111686,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3653758047042","trial":6}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_termwise","ns":4528514,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3653758047042","trial":7}
+{"e":2,"family":"eighth","last":"4118645191259","m":8000,"method":"go_block","ns":336750,"p":2124679,"path":"BGS block product","sum":"3653758047042","trial":7}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_block","ns":670796,"p":2124679,"path":"BGS block product","sum":"13348035363371440622912826","trial":0}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_termwise","ns":6712757,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13348035363371440622912826","trial":0}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_termwise","ns":6421163,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13348035363371440622912826","trial":1}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_block","ns":710445,"p":2124679,"path":"BGS block product","sum":"13348035363371440622912826","trial":1}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_block","ns":1093633,"p":2124679,"path":"BGS block product","sum":"13348035363371440622912826","trial":2}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_termwise","ns":7479145,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13348035363371440622912826","trial":2}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_termwise","ns":6451118,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13348035363371440622912826","trial":3}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_block","ns":931793,"p":2124679,"path":"BGS block product","sum":"13348035363371440622912826","trial":3}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_block","ns":682643,"p":2124679,"path":"BGS block product","sum":"13348035363371440622912826","trial":4}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_termwise","ns":6486572,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13348035363371440622912826","trial":4}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_termwise","ns":6555343,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13348035363371440622912826","trial":5}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_block","ns":725918,"p":2124679,"path":"BGS block product","sum":"13348035363371440622912826","trial":5}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_block","ns":809462,"p":2124679,"path":"BGS block product","sum":"13348035363371440622912826","trial":6}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_termwise","ns":6620300,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13348035363371440622912826","trial":6}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_termwise","ns":6277982,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13348035363371440622912826","trial":7}
+{"e":4,"family":"eighth","last":"9682271110269404992509440","m":8000,"method":"go_block","ns":929831,"p":2124679,"path":"BGS block product","sum":"13348035363371440622912826","trial":7}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_block","ns":982679,"p":2124679,"path":"BGS block product","sum":"53945967103727633540032139399834023514","trial":0}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_termwise","ns":6850942,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"53945967103727633540032139399834023514","trial":0}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_termwise","ns":7005082,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"53945967103727633540032139399834023514","trial":1}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_block","ns":1615249,"p":2124679,"path":"BGS block product","sum":"53945967103727633540032139399834023514","trial":1}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_block","ns":1175735,"p":2124679,"path":"BGS block product","sum":"53945967103727633540032139399834023514","trial":2}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_termwise","ns":6903150,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"53945967103727633540032139399834023514","trial":2}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_termwise","ns":6803152,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"53945967103727633540032139399834023514","trial":3}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_block","ns":1078431,"p":2124679,"path":"BGS block product","sum":"53945967103727633540032139399834023514","trial":3}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_block","ns":831264,"p":2124679,"path":"BGS block product","sum":"53945967103727633540032139399834023514","trial":4}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_termwise","ns":7201993,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"53945967103727633540032139399834023514","trial":4}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_termwise","ns":6817493,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"53945967103727633540032139399834023514","trial":5}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_block","ns":1227372,"p":2124679,"path":"BGS block product","sum":"53945967103727633540032139399834023514","trial":5}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_block","ns":934778,"p":2124679,"path":"BGS block product","sum":"53945967103727633540032139399834023514","trial":6}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_termwise","ns":7259619,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"53945967103727633540032139399834023514","trial":6}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_termwise","ns":7173762,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"53945967103727633540032139399834023514","trial":7}
+{"e":6,"family":"eighth","last":"61358514820101321778872342522500911149","m":8000,"method":"go_block","ns":958363,"p":2124679,"path":"BGS block product","sum":"53945967103727633540032139399834023514","trial":7}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_block","ns":1306230,"p":2124679,"path":"BGS block product","sum":"2537201426832","trial":0}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_termwise","ns":35640750,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"2537201426832","trial":0}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_termwise","ns":37201868,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"2537201426832","trial":1}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_block","ns":1144199,"p":2124679,"path":"BGS block product","sum":"2537201426832","trial":1}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_block","ns":1344487,"p":2124679,"path":"BGS block product","sum":"2537201426832","trial":2}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_termwise","ns":37359942,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"2537201426832","trial":2}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_termwise","ns":37554622,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"2537201426832","trial":3}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_block","ns":1347131,"p":2124679,"path":"BGS block product","sum":"2537201426832","trial":3}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_block","ns":1233972,"p":2124679,"path":"BGS block product","sum":"2537201426832","trial":4}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_termwise","ns":35765935,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"2537201426832","trial":4}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_termwise","ns":36128504,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"2537201426832","trial":5}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_block","ns":1315323,"p":2124679,"path":"BGS block product","sum":"2537201426832","trial":5}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_block","ns":1059934,"p":2124679,"path":"BGS block product","sum":"2537201426832","trial":6}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_termwise","ns":37489385,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"2537201426832","trial":6}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_termwise","ns":37019857,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"2537201426832","trial":7}
+{"e":2,"family":"eighth","last":"4030569756763","m":65536,"method":"go_block","ns":1237207,"p":2124679,"path":"BGS block product","sum":"2537201426832","trial":7}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_block","ns":2600972,"p":2124679,"path":"BGS block product","sum":"16047681356989822294519176","trial":0}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_termwise","ns":53746393,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"16047681356989822294519176","trial":0}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_termwise","ns":54196571,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"16047681356989822294519176","trial":1}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_block","ns":2550837,"p":2124679,"path":"BGS block product","sum":"16047681356989822294519176","trial":1}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_block","ns":2623635,"p":2124679,"path":"BGS block product","sum":"16047681356989822294519176","trial":2}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_termwise","ns":53940511,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"16047681356989822294519176","trial":2}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_termwise","ns":54785285,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"16047681356989822294519176","trial":3}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_block","ns":2566080,"p":2124679,"path":"BGS block product","sum":"16047681356989822294519176","trial":3}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_block","ns":2564679,"p":2124679,"path":"BGS block product","sum":"16047681356989822294519176","trial":4}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_termwise","ns":57101164,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"16047681356989822294519176","trial":4}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_termwise","ns":54876882,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"16047681356989822294519176","trial":5}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_block","ns":2591197,"p":2124679,"path":"BGS block product","sum":"16047681356989822294519176","trial":5}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_block","ns":2719929,"p":2124679,"path":"BGS block product","sum":"16047681356989822294519176","trial":6}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_termwise","ns":55161103,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"16047681356989822294519176","trial":6}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_termwise","ns":54784474,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"16047681356989822294519176","trial":7}
+{"e":4,"family":"eighth","last":"6999404044455993686380590","m":65536,"method":"go_block","ns":2642063,"p":2124679,"path":"BGS block product","sum":"16047681356989822294519176","trial":7}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_block","ns":3801033,"p":2124679,"path":"BGS block product","sum":"27854852923953170464593885465762393311","trial":0}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_termwise","ns":58416708,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"27854852923953170464593885465762393311","trial":0}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_termwise","ns":57835435,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"27854852923953170464593885465762393311","trial":1}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_block","ns":3670079,"p":2124679,"path":"BGS block product","sum":"27854852923953170464593885465762393311","trial":1}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_block","ns":3520296,"p":2124679,"path":"BGS block product","sum":"27854852923953170464593885465762393311","trial":2}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_termwise","ns":57787103,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"27854852923953170464593885465762393311","trial":2}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_termwise","ns":57436633,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"27854852923953170464593885465762393311","trial":3}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_block","ns":3682677,"p":2124679,"path":"BGS block product","sum":"27854852923953170464593885465762393311","trial":3}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_block","ns":3761325,"p":2124679,"path":"BGS block product","sum":"27854852923953170464593885465762393311","trial":4}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_termwise","ns":57469482,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"27854852923953170464593885465762393311","trial":4}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_termwise","ns":86257987,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"27854852923953170464593885465762393311","trial":5}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_block","ns":3860882,"p":2124679,"path":"BGS block product","sum":"27854852923953170464593885465762393311","trial":5}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_block","ns":3629749,"p":2124679,"path":"BGS block product","sum":"27854852923953170464593885465762393311","trial":6}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_termwise","ns":57241563,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"27854852923953170464593885465762393311","trial":6}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_termwise","ns":58480502,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"27854852923953170464593885465762393311","trial":7}
+{"e":6,"family":"eighth","last":"42501022032616435704302738399197726451","m":65536,"method":"go_block","ns":3701716,"p":2124679,"path":"BGS block product","sum":"27854852923953170464593885465762393311","trial":7}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_block","ns":3037670,"p":2124679,"path":"BGS block product","sum":"3929740961592","trial":0}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_termwise","ns":148522788,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3929740961592","trial":0}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_termwise","ns":145183377,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3929740961592","trial":1}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_block","ns":3316914,"p":2124679,"path":"BGS block product","sum":"3929740961592","trial":1}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_block","ns":2834548,"p":2124679,"path":"BGS block product","sum":"3929740961592","trial":2}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_termwise","ns":141774094,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3929740961592","trial":2}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_termwise","ns":142891512,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3929740961592","trial":3}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_block","ns":2789090,"p":2124679,"path":"BGS block product","sum":"3929740961592","trial":3}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_block","ns":2518048,"p":2124679,"path":"BGS block product","sum":"3929740961592","trial":4}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_termwise","ns":143563170,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3929740961592","trial":4}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_termwise","ns":141819531,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3929740961592","trial":5}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_block","ns":2514863,"p":2124679,"path":"BGS block product","sum":"3929740961592","trial":5}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_block","ns":2606409,"p":2124679,"path":"BGS block product","sum":"3929740961592","trial":6}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_termwise","ns":141767264,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3929740961592","trial":6}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_termwise","ns":140990801,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"3929740961592","trial":7}
+{"e":2,"family":"eighth","last":"2544509148499","m":262144,"method":"go_block","ns":2655552,"p":2124679,"path":"BGS block product","sum":"3929740961592","trial":7}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_block","ns":5738798,"p":2124679,"path":"BGS block product","sum":"13357799694790068690852896","trial":0}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_termwise","ns":219117225,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13357799694790068690852896","trial":0}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_termwise","ns":213716197,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13357799694790068690852896","trial":1}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_block","ns":5848541,"p":2124679,"path":"BGS block product","sum":"13357799694790068690852896","trial":1}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_block","ns":5660402,"p":2124679,"path":"BGS block product","sum":"13357799694790068690852896","trial":2}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_termwise","ns":216975296,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13357799694790068690852896","trial":2}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_termwise","ns":249235544,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13357799694790068690852896","trial":3}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_block","ns":6093175,"p":2124679,"path":"BGS block product","sum":"13357799694790068690852896","trial":3}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_block","ns":5774562,"p":2124679,"path":"BGS block product","sum":"13357799694790068690852896","trial":4}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_termwise","ns":217867359,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13357799694790068690852896","trial":4}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_termwise","ns":220984457,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13357799694790068690852896","trial":5}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_block","ns":5943823,"p":2124679,"path":"BGS block product","sum":"13357799694790068690852896","trial":5}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_block","ns":5921741,"p":2124679,"path":"BGS block product","sum":"13357799694790068690852896","trial":6}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_termwise","ns":218848856,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13357799694790068690852896","trial":6}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_termwise","ns":220443243,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"13357799694790068690852896","trial":7}
+{"e":4,"family":"eighth","last":"3894327264370239560261260","m":262144,"method":"go_block","ns":5872307,"p":2124679,"path":"BGS block product","sum":"13357799694790068690852896","trial":7}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_block","ns":8967973,"p":2124679,"path":"BGS block product","sum":"33207763686612959306089552854728202785","trial":0}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_termwise","ns":233386426,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"33207763686612959306089552854728202785","trial":0}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_termwise","ns":232052286,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"33207763686612959306089552854728202785","trial":1}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_block","ns":8865990,"p":2124679,"path":"BGS block product","sum":"33207763686612959306089552854728202785","trial":1}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_block","ns":8530402,"p":2124679,"path":"BGS block product","sum":"33207763686612959306089552854728202785","trial":2}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_termwise","ns":231839711,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"33207763686612959306089552854728202785","trial":2}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_termwise","ns":267078430,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"33207763686612959306089552854728202785","trial":3}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_block","ns":9162061,"p":2124679,"path":"BGS block product","sum":"33207763686612959306089552854728202785","trial":3}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_block","ns":8773573,"p":2124679,"path":"BGS block product","sum":"33207763686612959306089552854728202785","trial":4}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_termwise","ns":231486971,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"33207763686612959306089552854728202785","trial":4}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_termwise","ns":230422015,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"33207763686612959306089552854728202785","trial":5}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_block","ns":9192758,"p":2124679,"path":"BGS block product","sum":"33207763686612959306089552854728202785","trial":5}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_block","ns":9157675,"p":2124679,"path":"BGS block product","sum":"33207763686612959306089552854728202785","trial":6}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_termwise","ns":232981665,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"33207763686612959306089552854728202785","trial":6}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_termwise","ns":232849809,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"33207763686612959306089552854728202785","trial":7}
+{"e":6,"family":"eighth","last":"55377996885486424701024036439147237550","m":262144,"method":"go_block","ns":9115402,"p":2124679,"path":"BGS block product","sum":"33207763686612959306089552854728202785","trial":7}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_block","ns":437209,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":0}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":5345085,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":0}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_public","ns":555985,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":0}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4841667,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":1}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_public","ns":614933,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":1}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_block","ns":444229,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":1}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_public","ns":376489,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":2}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_block","ns":520022,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":2}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4984981,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":2}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_block","ns":398822,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":3}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":5091097,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":3}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_public","ns":350971,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":3}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":5045811,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":4}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_public","ns":406533,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":4}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_block","ns":332103,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":4}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_public","ns":585229,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":5}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_block","ns":696233,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":5}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4848979,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":5}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_block","ns":760609,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":6}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4606219,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":6}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_public","ns":535805,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":6}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4836119,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":7}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_public","ns":392362,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":7}
+{"e":4,"family":"regular","last":"7798822385966652","m":7504,"method":"go_block","ns":645568,"p":10007,"path":"BGS block product","sum":"5569615358210902","trial":7}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_block","ns":800999,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":0}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":5079191,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":0}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_public","ns":704936,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":0}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":5158358,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":1}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_public","ns":643515,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":1}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_block","ns":715452,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":1}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_public","ns":790053,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":2}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_block","ns":565590,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":2}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":5043428,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":2}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_block","ns":644336,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":3}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":5124117,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":3}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_public","ns":635534,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":3}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4997920,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":4}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_public","ns":651608,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":4}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_block","ns":841760,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":4}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_public","ns":564268,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":5}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_block","ns":933697,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":5}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4577035,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":5}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_block","ns":919215,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":6}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4736181,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":6}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_public","ns":925394,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":6}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_termwise","ns":4657364,"p":10007,"path":"Native valuation-tracking recurrence","sum":"5569615358210902","trial":7}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_public","ns":928468,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":7}
+{"e":4,"family":"singular","last":"7798822385966652","m":7504,"method":"go_block","ns":527433,"p":10007,"path":"BGS block products split at singular steps","sum":"5569615358210902","trial":7}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_block","ns":3994651,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":0}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":70988677,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":0}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_public","ns":3800032,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":0}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":69623460,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":1}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_public","ns":3717369,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":1}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_block","ns":3789426,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":1}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_public","ns":3988962,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":2}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_block","ns":3714013,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":2}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":68464300,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":2}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_block","ns":4084734,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":3}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":71113031,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":3}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_public","ns":4128599,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":3}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":68886917,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":4}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_public","ns":3800332,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":4}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_block","ns":3919068,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":4}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_public","ns":3683117,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":5}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_block","ns":3819450,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":5}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":68659600,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":5}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_block","ns":3772150,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":6}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":70077023,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":6}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_public","ns":4001040,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":6}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":70092196,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":7}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_public","ns":4163501,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":7}
+{"e":4,"family":"regular","last":"58547175638883066657","m":75001,"method":"go_block","ns":3737308,"p":100003,"path":"BGS block product","sum":"17082350737755333232","trial":7}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_block","ns":5114392,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":0}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":71720066,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":0}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_public","ns":5212178,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":0}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":71598863,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":1}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_public","ns":5400457,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":1}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_block","ns":5131979,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":1}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_public","ns":5092981,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":2}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_block","ns":5040503,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":2}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":72778945,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":2}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_block","ns":5120922,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":3}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":112265725,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":3}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_public","ns":5439846,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":3}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":70271693,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":4}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_public","ns":5194632,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":4}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_block","ns":5156465,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":4}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_public","ns":5074534,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":5}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_block","ns":5190706,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":5}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":70584357,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":5}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_block","ns":5035676,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":6}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":71022718,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":6}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_public","ns":5132319,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":6}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_termwise","ns":70785595,"p":100003,"path":"Native valuation-tracking recurrence","sum":"17082350737755333232","trial":7}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_public","ns":5024460,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":7}
+{"e":4,"family":"singular","last":"58547175638883066657","m":75001,"method":"go_block","ns":5085509,"p":100003,"path":"BGS block products split at singular steps","sum":"17082350737755333232","trial":7}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":15720247,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":0}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":709291746,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":0}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":15748630,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":0}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":711117155,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":1}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":15684025,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":1}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":15437338,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":1}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":15502805,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":2}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":15750101,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":2}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":743482484,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":2}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":15747768,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":3}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":731231606,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":3}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":16652131,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":3}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":766357343,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":4}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":16436210,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":4}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":17031294,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":4}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":26536315,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":5}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":15811984,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":5}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":713258794,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":5}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":16025829,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":6}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":710068138,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":6}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":15115869,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":6}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":742961271,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":7}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":15299974,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":7}
+{"e":4,"family":"regular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":15675541,"p":1000003,"path":"BGS block product","sum":"777091358260438454483009","trial":7}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":21713666,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":0}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":714919910,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":0}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":21659075,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":0}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":719197320,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":1}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":22236091,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":1}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":21335965,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":1}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":21091161,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":2}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":21639975,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":2}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":775027023,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":2}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":21538284,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":3}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":722940847,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":3}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":22315880,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":3}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":726978235,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":4}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":66665249,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":4}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":22229531,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":4}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":21771971,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":5}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":21560227,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":5}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":718468548,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":5}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":21392568,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":6}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":719071789,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":6}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":21234163,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":6}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_termwise","ns":771554257,"p":1000003,"path":"Native valuation-tracking recurrence","sum":"777091358260438454483009","trial":7}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_public","ns":21928944,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":7}
+{"e":4,"family":"singular","last":"388545679130219227241505","m":750001,"method":"go_block","ns":20958574,"p":1000003,"path":"BGS block products split at singular steps","sum":"777091358260438454483009","trial":7}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_block","ns":1902905,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":0}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_termwise","ns":8912131,"p":16843,"path":"Native valuation-tracking recurrence","sum":"10208216938982477649171390","trial":0}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_public","ns":1669499,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":0}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_termwise","ns":8779002,"p":16843,"path":"Native valuation-tracking recurrence","sum":"10208216938982477649171390","trial":1}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_public","ns":1906030,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":1}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_block","ns":1825320,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":1}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_public","ns":1564312,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":2}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_block","ns":1891048,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":2}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_termwise","ns":9061693,"p":16843,"path":"Native valuation-tracking recurrence","sum":"10208216938982477649171390","trial":2}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_block","ns":4446201,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":3}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_termwise","ns":10610181,"p":16843,"path":"Native valuation-tracking recurrence","sum":"10208216938982477649171390","trial":3}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_public","ns":2049532,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":3}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_termwise","ns":9213938,"p":16843,"path":"Native valuation-tracking recurrence","sum":"10208216938982477649171390","trial":4}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_public","ns":1714606,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":4}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_block","ns":1815605,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":4}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_public","ns":1922244,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":5}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_block","ns":1718521,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":5}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_termwise","ns":13525739,"p":16843,"path":"Native valuation-tracking recurrence","sum":"10208216938982477649171390","trial":5}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_block","ns":2050334,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":6}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_termwise","ns":9167140,"p":16843,"path":"Native valuation-tracking recurrence","sum":"10208216938982477649171390","trial":6}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_public","ns":1763308,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":6}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_termwise","ns":8693206,"p":16843,"path":"Native valuation-tracking recurrence","sum":"10208216938982477649171390","trial":7}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_public","ns":1972589,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":7}
+{"e":6,"family":"ramanujan","last":"21951975707916768899390925","m":8421,"method":"go_block","ns":1890116,"p":16843,"path":"BGS block product","sum":"10208216938982477649171390","trial":7}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_block","ns":52208266,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":0}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_termwise","ns":1241473512,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"83436096175795729514823368843677733296","trial":0}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_public","ns":50926309,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":0}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_termwise","ns":1291503904,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"83436096175795729514823368843677733296","trial":1}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_public","ns":53304321,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":1}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_block","ns":52003080,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":1}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_public","ns":52951778,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":2}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_block","ns":52117349,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":2}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_termwise","ns":1288203287,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"83436096175795729514823368843677733296","trial":2}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_block","ns":53280135,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":3}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_termwise","ns":1240001680,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"83436096175795729514823368843677733296","trial":3}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_public","ns":52245369,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":3}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_termwise","ns":1283554957,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"83436096175795729514823368843677733296","trial":4}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_public","ns":56679351,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":4}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_block","ns":55295968,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":4}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_public","ns":52014486,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":5}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_block","ns":51518150,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":5}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_termwise","ns":1288029648,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"83436096175795729514823368843677733296","trial":5}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_block","ns":51301888,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":6}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_termwise","ns":1292854158,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"83436096175795729514823368843677733296","trial":6}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_public","ns":51783851,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":6}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_termwise","ns":1294016318,"p":2124679,"path":"Native valuation-tracking recurrence","sum":"83436096175795729514823368843677733296","trial":7}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_public","ns":51506820,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":7}
+{"e":6,"family":"ramanujan","last":"24032444604500855005670927456980229776","m":1062339,"method":"go_block","ns":51740466,"p":2124679,"path":"BGS block product","sum":"83436096175795729514823368843677733296","trial":7}

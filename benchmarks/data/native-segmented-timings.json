@@ -1,0 +1,28 @@
+{
+  "engine": "Workbench 2.2.0 native Go sources",
+  "runtime": "Go 1.27.4 linux/amd64",
+  "processor": "AMD EPYC 9V45",
+  "affinity": 2,
+  "test": "TestSegmentedSeriesAtCutoffCeiling",
+  "p": "400000009",
+  "m": "250000000",
+  "exponent": 4,
+  "alpha": "1/2,1",
+  "beta": "-1/2",
+  "z": "2",
+  "weight": "1",
+  "first_singular_step": "200000005",
+  "second_singular_step": "200000006",
+  "exact_sum": "19480904732029019254466692841735056",
+  "exact_last": "10634647306819024892235270861563996",
+  "reported_times_rounded_ms": [
+    1582,
+    1553,
+    1531,
+    1499,
+    1538,
+    1470,
+    1496
+  ],
+  "median_ms": 1531
+}

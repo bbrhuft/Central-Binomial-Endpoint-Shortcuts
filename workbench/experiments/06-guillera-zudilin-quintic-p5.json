@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Guillera–Zudilin's proven quintic congruence",
+    "detail": "Theorem check · A quadratic weight on the alternating fifth powers gives p² modulo p⁵. Guillera and Zudilin (2012), Eq. (2).",
+    "primes": "5..509",
+    "filter": "",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 5,
+      "series": {
+        "alpha": "1/2,1/2,1/2,1/2,1/2",
+        "beta": "1,1,1,1",
+        "z": "-4",
+        "cutoff": "1/1",
+        "weight": "1,6,10"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "p^2",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true
+  },
+  "experiment": {
+    "classification": "proved",
+    "literature": "Guillera & Zudilin (2012), Eq. (2), *Proceedings of the AMS*, 140(3), 765–777.",
+    "sources": [
+      "https://arxiv.org/abs/1004.4337"
+    ]
+  }
+}

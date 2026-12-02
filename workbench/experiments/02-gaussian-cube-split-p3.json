@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Gaussian split primes and the cubic sum",
+    "detail": "Theorem check · At p ≡ 1 mod 4, compare the full cubic sum with the quadratic-form formula using a from p = a²+b². Z.-H. Sun (2022), Theorem 4.1.",
+    "primes": "5..521",
+    "filter": "4",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 3,
+      "series": {
+        "alpha": "1/2,1/2,1/2",
+        "beta": "1,1",
+        "z": "1",
+        "cutoff": "1/1",
+        "weight": "1"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "4*a^2-2*p-p^2/(4*a^2)",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true
+  },
+  "experiment": {
+    "classification": "proved",
+    "literature": "Z.-H. Sun (2022), Theorem 4.1, split branch. Uses Long and Ramakrishna's gamma evaluation.",
+    "sources": [
+      "https://doi.org/10.3934/math.2022153",
+      "https://arxiv.org/abs/1403.5232"
+    ]
+  }
+}

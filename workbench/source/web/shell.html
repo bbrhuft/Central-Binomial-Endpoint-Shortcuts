@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central-Binomial Endpoint Workbench</title>
+<style>
+:root{color-scheme:light;--bg:#edf1f0;--paper:#fbfcfa;--ink:#172b2d;--muted:#4b6061;--line:#cbd7d3;--accent:#116652;--soft:#e1eee7;--mono:Consolas,"Cascadia Mono",monospace;font:15px "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,textarea,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);padding:.55rem .8rem;font-weight:600}button:hover{background:var(--soft)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #148c70;outline-offset:3px}input,textarea,select{min-width:0;border:1px solid var(--line);border-radius:6px;padding:.47rem .5rem;background:#fff;color:var(--ink);width:100%}input[type=checkbox]{width:auto;margin:0 .45rem 0 0}textarea{resize:vertical;font-family:var(--mono)}label{display:block;font-weight:600;font-size:.86rem}label input,label select,label textarea{margin-top:.28rem}.muted{color:var(--muted);font-size:.87rem;font-weight:400}.mono,code{font-family:var(--mono)}a{color:var(--accent);text-underline-offset:3px}[hidden]{display:none!important}
+header{background:#173737;color:#f3f8f2;padding:1.55rem clamp(1.05rem,3vw,2.4rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}h1{font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.03em;line-height:1.13;margin:0}header p{margin:.45rem 0 0;color:#d0e3db;font-size:.91rem}header button{background:#284e4b;color:#fff;border-color:#75928d}header button:hover{background:#376159}
+.shell{max-width:1450px;margin:auto;padding:1rem clamp(.8rem,2.5vw,2rem) 2rem}nav{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem}nav button[aria-current=true]{background:var(--soft);border-color:#6b9586;color:#0b5745}
+.work{display:grid;grid-template-columns:minmax(320px, .92fr) minmax(0,1.3fr);gap:1rem;align-items:start}.stack{display:grid;gap:.85rem;min-width:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:1rem;min-width:0}.panel h2,.panel h3{margin:0 0 .7rem;line-height:1.2}.panel h2{font-size:1.13rem}.panel h3{font-size:1rem}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.64rem}.fields .wide{grid-column:1/-1}.topgap{margin-top:.7rem}.routeInfo{line-height:1.4;background:var(--soft);border-radius:6px;padding:.55rem .65rem;margin:.63rem 0;font-size:.85rem;overflow-wrap:anywhere}.formula{font-size:.96rem;font-weight:600}.checks{display:grid;gap:.45rem;margin-top:.7rem}.checks label{font-weight:400}.buttons{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#0b5140}
+.status{margin:.6rem 0;min-height:1.25rem;font-weight:600;font-size:.9rem}.error{color:#8e322d}.tablewrap{overflow:auto;max-height:350px;border:1px solid var(--line);border-radius:7px;margin:.6rem 0}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);white-space:nowrap}th{position:sticky;top:0;background:#e6eeea;z-index:1}td:first-child{max-width:28ch;overflow:hidden;text-overflow:ellipsis}td button{font-family:var(--mono);font-size:.8rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:.2rem .35rem}tr[aria-selected=true]{background:var(--soft)}.good{color:#0e6647}.bad{color:#922f2f}.detail{font-family:var(--mono);font-size:.81rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.55rem 0 0;padding:.65rem;background:#f0f3f1;border-radius:6px;max-height:430px;overflow:auto;min-height:7rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.85rem}.cards p{line-height:1.43}.cards article{display:flex;flex-direction:column;align-items:flex-start}.cards article .buttons{margin-top:auto}.notes{font-size:.91rem;line-height:1.53;max-width:100ch}.notes li{margin:.4rem 0}@media(max-width:790px){.work{grid-template-columns:1fr}}
+
+.tablewrap.hide-skipped .skipped{display:none}
+.digitgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(5rem,1fr));gap:.35rem;padding:0;list-style:none}
+.digitgrid li{padding:.35rem .5rem;background:var(--wash,#e6eeea);border-radius:.35rem;overflow-wrap:anywhere}
+.digitgrid li.hit{outline:2px solid #91572a;background:#fff0d9;color:#482809}
+.analysisGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.headerControls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.engineBadge{border:1px solid #75928d;border-radius:7px;padding:.4rem .65rem;font-size:.86rem;font-weight:600}
+.engineBadge[data-mode=native]{background:#e1eee7;border-color:#b9d8c8;color:#0b5745}
+.engineBadge[data-mode=disconnected]{background:#ffedd4;border-color:#e0ba85;color:#633f16}
+@media (max-width:760px){.analysisGrid{grid-template-columns:1fr}}
+.options{margin:.65rem 0}.options summary{cursor:pointer;font-weight:600;color:var(--accent);padding:.25rem 0}.options fieldset{margin:.5rem 0;padding:.6rem;border:1px solid var(--line);border-radius:6px}.options legend{font-size:.84rem;font-weight:600}.checks-inline{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.checks-inline label,.candidateList label{font-weight:400}.candidateList{max-height:12rem;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.3rem}.analysisGrid{align-items:start}.plot{margin:.7rem 0 0}.plot canvas{display:block;width:100%;height:230px}.plot figcaption{font-size:.82rem;color:var(--muted)}.coincidence{background:#fff1d2;color:#583900;padding:.5rem;border-radius:4px}.studyHead{display:flex;align-items:baseline;gap:.5rem}.studyHead small{font-weight:500;color:#d0e3db}.analysisGrid .stack{min-width:0}#chanceNumbers{font-variant-numeric:tabular-nums}.options .buttons{margin:.5rem 0}#columnList label{display:flex;align-items:center}#columnList button{padding:.12rem .45rem;font-size:.81rem}.columnChip{display:flex;gap:.3rem;align-items:center;background:var(--soft);border-radius:4px;padding:.2rem .4rem}.tablewrap:focus{outline:2px solid var(--accent)}
+.mfLayout{display:grid;grid-template-columns:minmax(16rem,.76fr) minmax(0,1.24fr);gap:1rem;align-items:start}.mfLayout .panel{min-width:0}#mfInspectStatus,#mfIdentity,#mfTarget{overflow-wrap:anywhere}.mfMath{overflow-x:auto;padding:.45rem 0;font-size:1.26rem;min-width:0}.mfMath math{font-family:"Cambria Math",math,serif}.mfPreview{border-top:3px solid var(--accent)}.mfSeries{color:var(--accent)}.mfFactorHeader,.mfFactor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.45rem;align-items:center;margin:.45rem 0}.mfFactorHeader{font-size:.84rem;font-weight:600}.mfFactor button{padding:.37rem}.mfToolbar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end}.mfToolbar input{max-width:12rem}#mfIdentityError:empty,#mfUseMsg:empty,#mfStatus:empty{display:none}#mfDigitsBox h3{font-size:.86rem}#mfGenerateBox>label,#mfSupply>label:not([hidden]),.mfToolbar label{display:grid;gap:.24rem}.mfToolbar button{align-self:end}#mfDigits{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}#mfDigits li{background:var(--pale,#e6efeb);border-radius:.3rem;padding:.25rem .55rem;font-variant-numeric:tabular-nums}#mfRows tr.sel{background:#e2eee8}#mfRoot{font-size:1.5rem;color:var(--accent)}#mfRows td:nth-child(2){font-family:var(--mono)}@media(max-width:760px){.mfLayout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="studyHead"><h1>Central-Binomial Endpoint Workbench</h1><small>2.4.0</small></div><p>Exact residue pairs and congruence experiments from p through p⁸</p></div><div class="headerControls">
+<span id="nativeStatus" class="engineBadge" data-mode="standalone" role="status">Standalone HTML</span>
+<button id="offline" type="button">Download HTML</button></div></header>
+<main class="shell">
+<nav aria-label="Workbench views">
+<button id="tabWork" aria-current="true">Workbench</button><button id="tabExamples" aria-current="false">Experiments</button><button id="tabModular" aria-current="false">Modular forms</button><button id="tabAnalysis" aria-current="false">Analysis</button><button id="tabGuide" aria-current="false">Guide &amp; sources</button>
+</nav>
+<div id="work" class="work">
+<div class="stack">
+<section class="panel"><h2>Prime input</h2>
+<label>Experiment<select id="researchPick"><option value="">Custom endpoint evaluation</option></select></label>
+<div id="researchControls" class="routeInfo topgap" hidden>
+<div id="researchQuestion" class="formula"></div>
+<p id="researchDescription" class="muted"></p><p id="researchCost" class="muted"></p>
+<label id="quarterControls" hidden><input id="quarterFull" type="checkbox">Compute the full binomial for nonzero Euler residues too</label>
+<label id="thresholdBox" hidden>Centered-residue threshold K<input id="threshold" type="number" min="0" max="10000000" step="1" value="10"></label>
+</div>
+<label>Primes or inclusive ranges<textarea id="primes" rows="2" placeholder="13, 101..151, 1000000009"></textarea></label>
+<div class="fields topgap">
+<label>Prime filter<select id="filter"><option value="">All</option><option value="4">p ≡ 1 mod 4</option><option value="6">p ≡ 1 mod 6</option></select></label>
+</div>
+<div class="checks"><label><input id="assume" type="checkbox">I verified all primes ≥ 2⁶⁴ externally</label></div>
+</section>
+<section id="evaluationPanel" class="panel"><h2>Evaluation A</h2><div id="routeA"></div></section>
+<section id="comparisonPanel" class="panel"><h2>Comparison</h2>
+<label>Compare against<select id="compareType"><option value="none">No comparison</option><option value="expr">Formula or identity</option><option value="query">Second endpoint query</option><option value="direct">Direct sum at A’s cutoff</option></select></label>
+<div class="topgap" id="routeB" hidden></div><div class="checks"><label><input id="spot" type="checkbox">Spot-check up to eight small results by direct summation</label></div>
+<div id="compareFields" class="fields topgap" hidden>
+<label>Left expression<input id="left" class="mono" maxlength="400"></label><label>Right expression<input id="right" class="mono" maxlength="400"></label>
+<label>Divide left by p to exponent<select id="shiftA"></select></label><label>Divide right by p to exponent<select id="shiftB"></select></label>
+<p class="muted wide"><code>p, m, r, S, T</code> for A and <code>m2, r2, S2, T2</code> for B. Try <code>q(2)</code>, <code>H((p-1)/2,2)</code>, <code>chi*E</code>, or <code>leg(-1,p)</code>.</p>
+<p class="muted wide">Two-digit lifts: <code>Euler2(p-3)</code>, <code>Euler2(2*p-4)</code>, <code>Bernoulli2(p-3)</code>. Each returns a residue modulo p².</p>
+<div class="wide"><button id="editForm" type="button">Modular forms…</button><button id="traceLoad" type="button">Import trace CSV</button><button id="traceClear" type="button" disabled>Clear traces</button>
+<input id="traceFile" type="file" accept=".csv,text/csv" hidden>
+<p id="traceInfo" class="muted">CSV columns p and ap make ap available in expressions.</p></div>
+</div>
+</section>
+</div>
+<div class="stack">
+<section class="panel">
+<h2 id="runTitle">Results</h2>
+<p id="presetDetail" class="muted" hidden></p>
+<p id="nativeHelp" class="routeInfo" hidden>For native calculations, double-click <strong>Central-Binomial-Workbench.exe</strong> and keep its console open. Reopen this setup in the browser tab it launches at <code>http://127.0.0.1:…</code>. If the tab stays closed, paste the address from the console into your browser.</p>
+<div class="buttons"><button id="run" class="primary">Run experiment</button><button id="cancel" disabled>Stop</button><button id="save">Save setup</button><button id="load">Open setup</button><button id="openResults">Open results</button><input id="resultFile" type="file" accept=".json,.jsonl,application/json" hidden><input id="setupFile" type="file" accept=".json,application/json" hidden></div>
+<p id="status" class="status" role="status" aria-live="polite">Ready to evaluate.</p>
+<p id="researchAggregate" class="routeInfo" aria-live="polite" hidden></p>
+<div class="checks"><label><input id="hideSkipped" type="checkbox" checked>Hide filtered and ineligible rows</label></div>
+<details class="options" id="columnOptions"><summary>Result columns</summary>
+<div class="buttons"><label>Column<select id="columnKind"><option value="mA">Inclusive cutoff m (A)</option><option value="mB">Inclusive cutoff m (B)</option><option value="left">Digit of Left</option><option value="right">Digit of Right</option><option value="difference">Digit of Left − Right</option><option value="valuation">Discrepancy valuation</option><option value="agreement">Agreement through</option><option value="precision">Common precision</option></select></label>
+<label id="columnPowerLabel" hidden>Coefficient of p to power<select id="columnPower"></select></label><button id="columnAdd">Add column</button></div>
+<div class="checks-inline" id="columnList" aria-live="polite"></div></details>
+<div class="tablewrap hide-skipped" id="resultsTable" tabindex="0" aria-label="Experiment results"><table>
+<thead><tr id="resultHeaders"><th>Prime p</th><th>Status</th><th>Result</th><th>ms</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="buttons"><button id="json" disabled>Export JSON</button><button id="csv" disabled>Export CSV</button><button id="latex" disabled>Export LaTeX</button></div>
+</section>
+<section class="panel"><h2>Exact result</h2>
+<label>Digit view<select id="digits"><option value="padic">Unsigned base-p digits</option><option value="balanced">Balanced base-p digits</option><option value="decimal">Decimal only</option></select></label>
+<pre id="detail" class="detail">Select a result to inspect it.</pre>
+<div id="digitPanel" hidden><h3>Difference digits, units first</h3><ol id="digitGrid" class="digitgrid"></ol></div>
+<div class="buttons topgap"><button id="copy" disabled>Copy result</button><button id="sage" disabled>Export Sage check</button></div></section>
+</div>
+</div>
+<section id="modular" hidden>
+<div class="mfLayout">
+<div class="stack">
+<section class="panel"><h2>Modular form</h2>
+<label>Choose a form<select id="mfKind"><option value="kilbourn">Kilbourn’s level-8 form</option><option value="delta">Ramanujan’s Delta</option><option value="custom">Custom eta product</option><option value="imported">Import coefficients</option></select></label>
+<div id="mfEditFactors" hidden>
+<div class="mfFactorHeader" aria-hidden="true"><span>Multiplier δ</span><span>Exponent r</span></div>
+<div id="mfFactors"></div><button id="mfAddFactor" type="button">Add factor</button>
+</div>
+<details id="mfIdentify" class="options" hidden><summary>Identify a normalized eigenform</summary>
+<p class="muted">Attach a published identification to enable the ordinary unit root.</p>
+<label class="checks"><span><input type="checkbox" id="mfDocumented">Use this identification</span></label>
+<div class="fields topgap" id="mfMetaFields" hidden>
+<label class="wide">Form name<input id="mfName" maxlength="200"></label><label>Level N<input id="mfLevel" inputmode="numeric" value="1"></label>
+<label>Weight k<input id="mfWeight" type="number" min="2" max="10000" value="4"></label>
+<label class="wide">Character discriminant D<input id="mfD" value="1"><span class="muted">1 gives the trivial character. Use a fundamental discriminant for a quadratic character.</span></label>
+<label class="wide">Identification source<input id="mfSource" maxlength="1000" placeholder="Publication, theorem, or catalogue record"></label>
+</div></details>
+<p id="mfIdentity" class="muted"></p><p id="mfIdentityError" class="error" role="status"></p>
+</section>
+<section class="panel"><h2>Coefficient source</h2>
+<label>Use<select id="mfMode"><option value="eta">Generate from the eta product</option><option value="table">Supply exact coefficients</option></select></label>
+<div id="mfGenerateBox" class="topgap">
+<label>Highest exponent B, inclusive<input id="mfBound" type="number" min="1" value="500"></label>
+<p id="mfLimit" class="muted"></p>
+<div class="buttons"><button id="mfGenerate" class="primary">Generate coefficients</button><button id="mfStop" disabled>Stop</button></div>
+</div>
+<div id="mfSupply" class="topgap" hidden>
+<div class="buttons"><button id="mfImport">Import p,ap CSV</button><input id="mfFile" type="file" accept=".csv,text/csv" hidden><button id="mfClear">Clear table</button></div>
+<div class="fields topgap"><label>Prime p<input id="mfInputPrime" inputmode="numeric" maxlength="310"></label>
+<label>Signed coefficient aₚ<input id="mfInputAp" maxlength="311"></label></div>
+<button id="mfSet" class="topgap">Set coefficient</button>
+<label class="topgap">Coefficient source<input id="mfTableSource" maxlength="240" placeholder="File, publication or calculation"></label>
+</div>
+<p id="mfStatus" class="status" role="status"></p>
+</section>
+</div>
+<div class="stack">
+<section class="panel mfPreview"><h2>Formula preview</h2>
+<div id="mfProduct" class="mfMath"></div><div id="mfExpansion" class="mfMath mfSeries"></div>
+</section>
+<section class="panel"><h2>Prime inspector</h2>
+<div class="fields"><label>Prime p<input class="mono" id="mfP" inputmode="numeric" maxlength="310" value="5"></label>
+<label>Precision<select id="mfExp"></select></label></div>
+<label id="mfAssumeBox" class="topgap" hidden><input type="checkbox" id="mfAssume">I verified this prime ≥ 2⁶⁴ externally</label>
+<div id="mfPoly" class="mfMath"></div><div id="mfRoot" class="mfMath"></div>
+<p id="mfInspectStatus" class="muted" aria-live="polite"></p>
+<div id="mfDigitsBox" hidden><h3>Unit-root digits, units first</h3><ol id="mfDigits" class="digitgrid"></ol></div>
+<div class="checks"><label><input id="mfUsePrime" type="checkbox">Use this prime and precision for evaluation A</label></div>
+<div class="buttons topgap"><button id="mfApplyAp">Compare with aₚ</button><button id="mfApplyRoot" class="primary">Compare with αₚ</button></div>
+<div class="topgap"><button id="mfKilbourn">Open Kilbourn’s comparison experiment</button></div><p class="muted" id="mfTarget"></p><p class="muted" id="mfUseMsg" role="status"></p>
+</section></div></div>
+<section class="panel topgap"><h2>Fourier coefficients</h2>
+<div class="mfToolbar"><label>Indices<select id="mfIndexMode"><option value="all">All coefficients</option><option value="primes">Prime indices</option></select></label>
+<label>Jump to exponent<input id="mfJump" inputmode="text" placeholder="e.g. 37"></label><button id="mfGo">Go</button><button id="mfCSV" disabled>Export coefficient CSV</button></div>
+<div class="tablewrap" tabindex="0" aria-label="Fourier coefficients"><table><thead><tr><th>Exponent of q</th><th>Exact coefficient</th><th>Prime inspector</th></tr></thead><tbody id="mfRows"></tbody></table></div>
+<div class="buttons"><button id="mfPrev" disabled>Previous</button><span id="mfPager" class="muted"></span><button id="mfNext" disabled>Next</button></div>
+</section></section>
+
+<section id="examples" hidden>
+<h2>Research experiments</h2><div id="researchCards" class="cards"></div>
+<h2>Reference experiments</h2><div id="cards" class="cards"></div>
+</section>
+<section id="analysis" hidden>
+<div class="analysisGrid">
+<div class="stack"><section class="panel"><h2>Valuation by residue class</h2>
+<div class="fields"><label>Class modulus<select id="classMod"><option>4</option><option selected>8</option><option>12</option><option>24</option></select></label>
+<label>Extra vanishing threshold<input id="extraVal" type="number" value="3" min="1" max="8"></label></div>
+<p id="analysisMeta" class="muted">Run a comparison to populate this table.</p>
+<div class="tablewrap"><table><thead><tr><th>Class</th><th>Comparisons</th><th>Min vₚ</th><th>Agree</th><th>Reach threshold / testable</th></tr></thead><tbody id="strata"></tbody></table></div>
+</section>
+<section class="panel"><h2>Chance of an extra zero digit</h2>
+<label>Prime class for this analysis<select id="chanceClass"></select></label>
+<p id="chanceNumbers" aria-live="polite"></p><p id="chanceDetails" class="muted"></p>
+<figure class="plot" id="plotBox" hidden><canvas id="valuationPlot" role="img" aria-describedby="plotCaption"></canvas>
+<figcaption id="plotCaption"></figcaption></figure>
+<details class="options"><summary>Probability model</summary><p class="muted">At threshold t, a prime enters if the discrepancy is known through pᵗ and is divisible by pᵗ⁻¹. Its next digit is modelled as uniform mod p and independent across distinct primes. The expected count is Σ 1/p. The upper tail is Poisson–binomial. Choosing primes or thresholds after seeing their digits changes the interpretation. The class selector applies to this panel. To change the training sample, change the Workbench prime filter and rerun.</p></details>
+</section></div>
+<section class="panel"><h2>Fit a discrepancy digit</h2>
+<p class="muted">Fit (Left − Right)/pʲ mod p using up to eight basis expressions. The largest primes are held out for testing.</p>
+<div class="fields"><label>Remove p to power j<input id="fitPower" type="number" min="0" max="7" value="2"></label>
+<label>Height bound<input id="fitHeight" type="number" min="1" max="1000000" value="4"></label></div>
+<details class="options" id="builder"><summary>Build a basis from invariants</summary>
+<fieldset><legend>Invariants and assigned weights</legend><div class="checks-inline" id="builderAtoms"></div></fieldset>
+<label>Additional invariants and weights (optional)<textarea id="builderCustom" rows="2" placeholder="2: H((p-1)/2,2)"></textarea></label>
+<fieldset><legend>Optional Legendre factors (weight zero)</legend><div class="checks-inline" id="builderSigns"></div></fieldset>
+<div class="buttons"><label>Maximum product weight<select id="builderWeight"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label><input id="builderConstant" type="checkbox">Include the constant 1</label></div>
+<p class="muted">Select up to eight products. The basis below remains editable.</p>
+<div id="builderCandidates" class="candidateList"></div><div class="buttons"><button id="builderUse">Use selected products</button></div>
+<p class="muted" id="builderInfo" role="status"></p></details>
+<label>Basis expressions, one per line<textarea id="fitBasis" rows="4" class="mono">1
+leg(-2,p)*E
+q(2)</textarea></label>
+<div class="buttons topgap"><button id="checkBasis" disabled>Check training columns</button><button id="fit" disabled>Find relations</button><button id="fitAnyway" hidden>Fit with coincident columns</button><button id="fitStop" disabled>Stop fit</button><button id="fitExport" disabled>Export fit JSON</button></div>
+<p id="basisNotice" role="status" hidden></p><pre id="fitResult" class="detail" aria-live="polite">Run an experiment with a comparison first.</pre>
+</section>
+</div>
+</section>
+<section id="guide" class="panel notes" hidden>
+<h2>How to run an experiment</h2>
+<p>Choose a summand, inclusive cutoff, and exponent. Enter a prime list or an inclusive range, such as <code>101..251</code>. Each range can span up to 250,000 integers below 2⁶⁴, with up to 500,000 integers scanned and 25,000 prime entries per sweep. The deterministic prime check covers integers below 2⁶⁴. Supply an externally certified prime above that limit and tick the verification box. Formulas use arbitrary-precision integers.</p>
+<p>The last term is C(2m,m)/Dᵐ for the linear families, or [C(2m,m)/4ᵐ]ʳ for the power families, before applying the polynomial multiplier. The weighted Half routes can return the sum and last term at different precisions. The selector lists exponents supported by the selected route. Some evaluator routes have additional digits outside this workbench’s p⁸ scope.</p>
+<h3>Glossary</h3>
+<ul>
+<li><strong>Inclusive cutoff m.</strong> Sum over k = 0, 1, …, m. There are m+1 terms. The fraction <code>1/1</code> gives m = p−1 and sums k = 0, 1, …, p−1, for p terms.</li>
+<li><strong>Half.</strong> The cutoff m = (p−1)/2, giving (p+1)/2 terms.</li>
+<li><strong>E.</strong> The ordinary Euler number E<sub>p−3</sub> reduced modulo p. We use E₀ = 1, E₂ = −1, E₄ = 5. Enter any Legendre sign as a separate factor.</li>
+<li><strong>χ.</strong> The Legendre symbol (2/p), entered as <code>chi</code>. Enter <code>leg(-2,p)</code> for the signed factor in Sun’s correction.</li>
+</ul>
+<h3>Modular forms</h3>
+<p>Choose a documented eigenform or define an eta product by its multiplier and nonnegative exponent rows. The formula preview shows the leading power of q. Formal products with a fractional shift have a coefficient table indexed by fractional powers. Integer-indexed products can supply <code>ap</code>. A documented normalized eigenform with integral coefficients, integer weight k ≥ 2 and trivial or specified quadratic character can also supply <code>mfroot</code>.</p>
+<p>The inspector uses the root of X²−aₚX+ε(p)pᵏ⁻¹ congruent to aₚ modulo p. It requires p coprime to the level and aₚ a unit. Comparisons lift through the Workbench’s eight-digit workspace, then use their common available precision. The inspector lets you choose its displayed precision independently. <code>R</code> denotes the separate Gaussian unit root.</p>
+<p>Generated bounds are inclusive. Supply a coefficient directly to inspect a large prime beyond the expansion bound. Use either comparison button to attach the form to your experiment. Save setup preserves the form, coefficient source and inspector settings. Experiments 04, 11 and 12 demonstrate the trace and the ordinary unit root.</p>
+<h3>Exact comparisons</h3>
+<p>Use numeric constants, variables, parentheses, and <code>+ - * / ^</code>. Expressions evaluate modulo the common available precision. Dividing by a power of <em>p</em> is a separate normalization step which checks exact divisibility and reduces the available exponent. Interpreting residues as base-p numbers, digit 1 is the units digit. “Agrees” means agreement through the displayed precision. Exact exports store integer values as decimal strings. Import CSV columns as text to preserve long integers in Excel.</p>
+<h3>Hypergeometric series</h3>
+<p>Choose Hypergeometric series as A or B. Enter comma-separated rational upper parameters α, lower parameters β, the argument z, and weight coefficients in ascending degree. A blank parameter list is empty. The term is zᵏ·∏(αᵢ)ₖ/(k!·∏(βⱼ)ₖ). The sum includes P(k) times this term and the last-term output omits P(m). Enter an integer m or a fraction of p−1. For example, 1/2 gives m = (p−1)/2 and 1/1 gives the inclusive range k = 0, 1, …, p−1. Fractions use the floor. Denominators in the input parameters and weights must be prime to p. A lower parameter giving an exact zero denominator within the truncation is an error. Each unweighted term must be p-integral.</p>
+<p>The local native backend uses polynomial block products when recurrence denominators are units. Its limits are p ≤ 10¹² and m ≤ 250,000,000. If a recurrence denominator vanishes modulo p, the native engine splits the products at numerator and denominator singularities. For m &gt; 100,000, it accepts up to 256 singular step indices. Standalone HTML runs the valuation-tracking recurrence for m ≤ 10,000. Very large jobs can take time even with a block algorithm. The custom evaluator does not prove a congruence.</p>
+<h3>Invariants and discrepancy analysis</h3>
+<p><code>q(a)</code> is the Fermat quotient, <code>L(P,Q)</code> is U<sub>p−(D/p)</sub>/p with D=P²−4Q, <code>H(n,s)</code> is the harmonic sum of order s, and <code>leg(a,p)</code> is the Legendre symbol at the current prime. <code>E</code> is E<sub>p−3</sub> modulo p. <code>E(n)</code> and <code>B(n)</code> compute small Euler and Bernoulli indices, and <code>ap</code> reads an imported CSV coefficient. <code>a,b</code> come from p=a²+b² with a≡1 mod 4 and b≥0. <code>c,d</code> come from p=c²+3d² with c≡1 mod 3 and d≥0. <code>R</code> is the Gaussian unit root of X²−2aX+p.</p>
+<p>The two-digit references accept primes from 5 through 10,000,000. Enter <code>Euler2(p-3)</code>, <code>Euler2(2*p-4)</code>, or <code>Bernoulli2(p-3)</code>. They compute ordinary Euler or Bernoulli residues modulo p² by finite power sums. They can dominate the wall time of a comparison. The bare variable <code>E</code> supplies one digit.</p>
+<p>Function arguments and powers require exact integers. Each comparison tracks known precision through additions, products and divisions by units. In particular, p²·E is known modulo p³ even when E is known only modulo p. For zero discrepancy, the reported valuation is a lower bound. Relation fitting combines modular kernels with CRT and exact LLL reduction, then verifies each candidate on the training and holdout primes. Agreement across the sample is evidence for a candidate. The Sage export independently checks the selected raw residues with direct arithmetic.</p>
+<h3>Saving analysis and reporting a run</h3>
+<p>Save setup records the basis, height, removed power j, result columns, digit view, and analysis settings. Open setup also accepts earlier files. The split Vandiver study selects the coefficient of p³ in the normalized left residue Nₚ. A zero discrepancy is the result of comparing two sides and can coexist with a nonzero digit in both sides. A displayed digit always uses the canonical unsigned residue at the common precision.</p>
+<p>The basis builder uses assigned weights to list candidate products. Check training columns tests for identical feature values modulo every usable training prime before fitting. Reserve additional primes for confirmation after using the results to choose features. The valuation plot uses solid circles for measured valuations and open triangles for lower bounds. The Chance panel reports a conditional model for the specified next digit. Export LaTeX records the run, its normalizations, methods, sources and per-prime evidence in a compilable document with embedded BibTeX.</p>
+<h3>Computational cost</h3>
+<p>At fixed cutoffs and precision, the curated endpoint shortcuts use O(log p) modular arithmetic operations. Fractional routes have expected O(log p) work because they search for a suitable square root or nonresidue. Bit costs grow with the size of the operands. Validation, prime-range generation, direct references and Euler-correction setup are separate workloads. The lower-quarter p³ shortcut accepts E<sub>p−3</sub> mod p as an input. The optional checkbox computes this input in the browser up to p = 10⁷ using O(p) modular work. For a larger prime, use Rare Euler residues in the native app and enter the resulting correction. A supplied correction is trusted. Browser-only timings include the evaluation and any requested comparison or reference, after the browser’s prime check. Native timings measure the computation in the executable, including its prime check and excluding browser processing and transport. Values below the browser’s 1 ms clock resolution display as &lt;1. Coarser browser clocks can show a larger bound.</p>
+<h3>Research presets</h3>
+<p>Research presets use separately labelled linear-time reference calculations to reach digits beyond the fast routes or to compute Euler residues. Edit the prime list to test your own cases. The lower-quarter sweep computes the full binomial at Euler-zero primes by default. Enable full binomial results for nonzero Euler residues to inspect the controls independently. A counterexample rejects the stated lift. Agreement in a finite sample does not settle a statement about all primes. The Euler-window model counts the expected hits as the sum of min(2K+1, p)/p over the tested primes. This is a benchmark for your data, not a significance test.</p>
+<p>For the lower-quarter test, write q = (p−1)/4 and h = (p−1)/2. The normalized binomial is C(2q,q) divided by R·(2/p)·2ʰ, where R is the unit root of X²−2aX+p and a is the signed odd part of p = a²+b² with a ≡ 1 (mod 4). The published formula gives the normalized binomial as 1 + p²E/4 modulo p³. The unweighted Half test compares the exact prefix S with (2/p); For every prime p ≥ 5, Sun’s formula gives S ≡ (2/p) + p²(−2/p)E/4 modulo p³. The two Legendre symbols coincide for p ≡ 1 mod 4.</p>
+<h3>Windows backend</h3>
+<p>To use the native backend, keep <code>Central-Binomial-Workbench.exe</code> beside this HTML file and double-click the executable. Keep its console open. Use the tab at <code>http://127.0.0.1:…</code> that it launches, or paste the address printed in the console. The header will show <strong>Native backend available</strong>. Opening the HTML file directly starts <strong>Standalone HTML</strong>. Reopen your JSON setup in the native tab for larger cutoffs.</p>
+<p>The executable accepts a saved setup with <code>-run</code> for headless sweeps, including custom comparisons. Use <code>-hits-only</code> to retain disagreements or add <code>-min-valuation</code> to select high-valuation rows. Open a native JSONL journal or browser JSON export using Open results to resume analysis. See the included README for limits and checkpoint commands.</p><p>Rare Euler residues supports p ≤ 10⁷ in standalone HTML and p ≤ 10⁹ when opened by the Windows executable. Both modes can use either odd prime class. The exact lower-quarter lift has its own bounds and requires p ≡ 1 mod 4.</p>
+<h3>Offline copy</h3>
+<p>Use Download HTML to save the complete HTML file. If your viewer blocks downloads, select the source below, copy it into Notepad, and save it as <code>Central-Binomial-Endpoint-Workbench-Extended.html</code> with “Save as type” set to “All files”.</p>
+<button id="showSource" type="button">Select offline app source</button>
+<textarea id="offlineSource" aria-label="Standalone HTML source" readonly rows="6" hidden></textarea>
+<h3 id="sources">Mathematical sources</h3>
+<ul>
+<li>Sun, Z.-W. (2010). <a href="https://arxiv.org/abs/0909.5648" target="_blank" rel="noopener">Binomial coefficients, Catalan numbers and Lucas quotients</a>. <em>Science China Mathematics</em>, 53, 2473–2488. Full Lucas-sequence anchor.</li>
+<li>Sun, Z.-W. (2011). <a href="https://arxiv.org/abs/1001.4453" target="_blank" rel="noopener">Super congruences and Euler numbers</a>. <em>Science China Mathematics</em>, 54, 2509–2535. Half anchor.</li>
+<li>Cosgrave, J. B., &amp; Dilcher, K. (2010). <a href="https://doi.org/10.4064/aa142-2-1" target="_blank" rel="noopener">Mod p³ analogues of theorems of Gauss and Jacobi on binomial coefficients</a>. <em>Acta Arithmetica</em>, 142, 103–118. Chowla–Dwork–Evans, Evans–Yeung, and the lower-quarter Euler correction.</li>
+<li>Lehmer, E. (1938). <a href="https://doi.org/10.2307/1968791" target="_blank" rel="noopener">On congruences involving Bernoulli numbers and the quotients of Fermat and Wilson</a>. <em>Annals of Mathematics</em>, 39, 350–360. Harmonic corrections.</li>
+<li>Morley, F. (1895). <a href="https://www.jstor.org/stable/1967516" target="_blank" rel="noopener">Note on the congruence at the central binomial coefficient</a>. <em>Annals of Mathematics</em>, 9, 168–170. Weighted Half precision.</li>
+<li>Meštrović, R. (2011). <a href="https://dml.cz/handle/10338.dmlcz/142040" target="_blank" rel="noopener">A note on the congruence for binomial coefficients at prime-power indices</a>. <em>Czechoslovak Mathematical Journal</em>, 61, 1109–1114. Jacobsthal–Ljunggren and Wolstenholme reductions.</li>
+<li>Meštrović, R. (2014). <a href="https://doi.org/10.1090/S0025-5718-2014-02814-7" target="_blank" rel="noopener">A search for primes p such that E<sub>p−3</sub> is divisible by p</a>. <em>Mathematics of Computation</em>, 83, 2967–2976. Example zero corrections.</li>
+<li>Bostan, A., Gaudry, P., &amp; Schost, É. (2007). <a href="https://doi.org/10.1137/S0097539704443793" target="_blank" rel="noopener">Linear recurrences with polynomial coefficients and application to integer factorization and Cartier–Manin operator</a>. <em>SIAM Journal on Computing</em>, 36, 1777–1806. Polynomial block products and interpolation.</li>
+<li>Lenstra, A. K., Lenstra, H. W., &amp; Lovász, L. (1982). <a href="https://doi.org/10.1007/BF01457454" target="_blank" rel="noopener">Factoring polynomials with rational coefficients</a>. <em>Mathematische Annalen</em>, 261, 515–534. Exact lattice basis reduction.</li>
+</ul>
+</section>
+</main>
+<!-- WORKBENCH_SCRIPT -->
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "The Bernoulli digit in the Ramanujan Half sum",
+    "detail": "Proved in the cited preprint · Compare the (6k+1)-weighted cubic Half sum with Mao and Sun's Bernoulli correction modulo p⁵.",
+    "primes": "5..311",
+    "filter": "",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 5,
+      "series": {
+        "alpha": "1/2,1/2,1/2",
+        "beta": "1,1",
+        "z": "1/4",
+        "cutoff": "1/2",
+        "weight": "1,6"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "leg(-1,p)*(p+7*p^4*B(p-3)/24)",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true
+  },
+  "experiment": {
+    "classification": "proved in preprint",
+    "literature": "Mao & Z.-W. Sun (2021), Theorem 1.1. Extends van Hamme's prediction proved by Long.",
+    "sources": [
+      "https://arxiv.org/abs/2109.09877"
+    ]
+  }
+}

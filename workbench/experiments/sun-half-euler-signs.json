@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Which Euler sign occurs in Sun’s Half sum?",
+    "primes": "5..257",
+    "filter": "",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 3,
+      "series": {
+        "alpha": "1/2",
+        "beta": "",
+        "z": "1/2",
+        "weight": "1",
+        "cutoff": "1/2"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "chi",
+    "shiftA": 0,
+    "shiftB": 0,
+    "detail": "Measure the p² discrepancy against χ. Check the two candidate signs on the training primes, then fit and validate on the held-out primes. Try the 1 mod 4 filter to see the signs coincide.",
+    "analysis": {
+      "basis": [
+        "leg(-2,p)*E",
+        "chi*E"
+      ],
+      "height": 4,
+      "power": 2,
+      "columns": [
+        "difference:2",
+        "valuation"
+      ],
+      "threshold": 3
+    }
+  },
+  "experiment": {
+    "literature": "Z.-W. Sun (2011), Theorem 1.2, equation (1.6).",
+    "sources": [
+      "https://doi.org/10.1007/s11425-011-4302-x"
+    ]
+  }
+}

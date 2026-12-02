@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Vandiver primes: the two Euler lifts at the lower quarter",
+    "primes": "149, 241, 2946901",
+    "filter": "4",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 4,
+      "series": {
+        "alpha": "1/2",
+        "beta": "",
+        "z": "1",
+        "weight": "1",
+        "cutoff": "1/4"
+      }
+    },
+    "b": null,
+    "left": "T/(chi*R)",
+    "right": "1+p^2*(2*Euler2(p-3)-Euler2(2*p-4))/4",
+    "shiftA": 0,
+    "shiftB": 0,
+    "detail": "Compare the normalized binomial with Theorem 3.2 at the three split Vandiver primes. The fourth base-p digit is the coefficient of p³ in Nₚ. Start the native application for the largest cutoff.",
+    "analysis": {
+      "basis": [
+        "1"
+      ],
+      "height": 4,
+      "power": 3,
+      "columns": [
+        "mA",
+        "left:3",
+        "agreement"
+      ],
+      "threshold": 4
+    }
+  },
+  "experiment": {
+    "literature": "Central-Binomial Endpoint Shortcuts, revised manuscript, Theorem 3.2. Cosgrave and Dilcher (2010), Theorem 3, gives the reduction modulo p³.",
+    "sources": [
+      "https://doi.org/10.4064/aa142-2-1",
+      "https://doi.org/10.1007/s11139-021-00438-3"
+    ]
+  }
+}

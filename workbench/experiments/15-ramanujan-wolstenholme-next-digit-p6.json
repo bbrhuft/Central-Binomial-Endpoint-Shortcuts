@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Ramanujan's Half sum at a Wolstenholme prime",
+    "detail": "Exploratory · At p = 16843 the Bernoulli correction vanishes modulo p⁵. Test whether agreement with p·(-1/p) extends to p⁶. The small primes are controls.",
+    "primes": "5, 7, 11, 13, 17, 19, 23, 16843",
+    "filter": "",
+    "assume": false,
+    "type": "expr",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 6,
+      "series": {
+        "alpha": "1/2,1/2,1/2",
+        "beta": "1,1",
+        "z": "1/4",
+        "cutoff": "1/2",
+        "weight": "1,6"
+      }
+    },
+    "b": null,
+    "left": "S",
+    "right": "p*leg(-1,p)",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true
+  },
+  "experiment": {
+    "classification": "exploratory",
+    "literature": "Mao & Z.-W. Sun (2021), Theorem 1.1, and Booker et al. (2022), Wolstenholme prime search.",
+    "sources": [
+      "https://arxiv.org/abs/2109.09877",
+      "https://doi.org/10.1007/s11139-021-00438-3"
+    ]
+  }
+}

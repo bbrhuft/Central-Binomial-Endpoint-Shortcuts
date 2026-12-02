@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "setup": {
+    "title": "Gaussian inert primes and the cubic sum",
+    "detail": "Theorem check · At p ≡ 3 mod 4, the first two digits vanish. A rounded-quarter last term in Evaluation B determines the third digit. Z.-H. Sun (2022), Theorem 4.1.",
+    "primes": "7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83, 103, 107, 127, 131, 139, 151, 163, 167, 179, 191, 199, 211, 223, 227, 239, 251, 263, 271, 283, 307, 311, 331, 347, 359, 367, 379, 383, 419, 431, 439, 443, 463, 467, 479, 487, 491, 499, 503, 523",
+    "filter": "",
+    "assume": false,
+    "type": "query",
+    "a": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 3,
+      "series": {
+        "alpha": "1/2,1/2,1/2",
+        "beta": "1,1",
+        "z": "1",
+        "cutoff": "1/1",
+        "weight": "1"
+      }
+    },
+    "b": {
+      "family": "hyper",
+      "cut": "custom",
+      "mode": "pair",
+      "exponent": 3,
+      "series": {
+        "alpha": "1/2",
+        "beta": "",
+        "z": "1",
+        "cutoff": "1/4",
+        "weight": "1"
+      }
+    },
+    "left": "S",
+    "right": "-p^2/(4*(4^m2*T2)^2)",
+    "shiftA": 0,
+    "shiftB": 0,
+    "spot": true
+  },
+  "experiment": {
+    "classification": "proved",
+    "literature": "Z.-H. Sun (2022), Theorem 4.1, inert branch. The input list contains only p ≡ 3 mod 4.",
+    "sources": [
+      "https://doi.org/10.3934/math.2022153",
+      "https://arxiv.org/abs/1403.5232"
+    ]
+  }
+}
