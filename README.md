@@ -180,7 +180,7 @@ To typeset it, run `pdflatex -interaction=nonstopmode -halt-on-error manuscript.
 
 If you use the Workbench or its results, please cite:
 
-> Jordan, D. (2026). *Central-Binomial Endpoint Shortcuts: Exact evaluation and computational experiments modulo prime powers* (Revision R4, Workbench 2.4.0) [Computer software and manuscript]. GitHub. https://github.com/bbrhuft/central-binomial-endpoint-shortcuts
+> Jordan, D. (2026). *Central-Binomial Endpoint Shortcuts: Exact evaluation and computational experiments modulo prime powers* (Revision R4, Workbench 2.4.0) [Computer software and manuscript]. GitHub. https://github.com/bbrhuft/Central-Binomial-Endpoint-Shortcuts
 
 ## Licences
 
